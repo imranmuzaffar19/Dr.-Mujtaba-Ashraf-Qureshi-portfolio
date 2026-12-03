@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://firestore.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'self';"
     />
     <title>Portfolio Admin | Dr. Mujtaba Ashraf Qureshi</title>
     <meta name="robots" content="noindex, nofollow" />
@@ -26,100 +26,57 @@
             <div class="auth-header">
               <span class="crest-badge" aria-hidden="true">MAQ</span>
               <div>
-                <p class="eyebrow">Academic Portfolio CMS</p>
+                <p class="eyebrow">Firebase Portfolio CMS</p>
                 <h1 id="auth-heading" class="auth-title">Portfolio Admin Access</h1>
               </div>
             </div>
 
             <p class="auth-desc">
-              Sign in with a GitHub Fine-Grained Personal Access Token to edit profile details,
-              publications, projects, milestones, and publish updates directly to GitHub Pages.
+              Sign in with your authorized admin email and password to edit profile details,
+              publications, research, projects, and publish live updates immediately via Cloud
+              Firestore.
             </p>
 
             <div id="auth-error" class="banner banner--error" role="alert" hidden></div>
+            <div id="auth-info" class="banner banner--info" role="status" hidden></div>
 
             <form id="login-form" class="auth-form">
               <div class="field-group">
-                <label class="field-label" for="login-username">GitHub Username</label>
+                <label class="field-label" for="login-email">Admin Email</label>
                 <input
-                  id="login-username"
+                  id="login-email"
                   name="username"
-                  type="text"
+                  type="email"
                   class="field-input"
-                  value="imranmuzaffar19"
+                  placeholder="mujtaba170@gmail.com"
                   autocomplete="username"
                   required
                 />
               </div>
 
               <div class="field-group">
-                <label class="field-label" for="login-token">
-                  GitHub Personal Access Token
-                </label>
+                <label class="field-label" for="login-password">Password</label>
                 <input
-                  id="login-token"
+                  id="login-password"
                   name="password"
                   type="password"
                   class="field-input"
-                  placeholder="github_pat_..."
+                  placeholder="Enter your admin password"
                   autocomplete="current-password"
                   required
                 />
                 <p class="field-hint">
-                  Held strictly in active browser memory (never saved to browser storage or source code).
-                  Use your browser password manager if you want autofill.
+                  Session credentials stay strictly in active browser memory (never saved to
+                  browser storage or source code).
                 </p>
               </div>
 
-              <details class="repo-details">
-                <summary class="repo-summary">Repository settings</summary>
-                <div class="repo-grid">
-                  <div class="field-group">
-                    <label class="field-label" for="repo-owner">Owner</label>
-                    <input
-                      id="repo-owner"
-                      type="text"
-                      class="field-input"
-                      value="imranmuzaffar19"
-                      required
-                    />
-                  </div>
-                  <div class="field-group">
-                    <label class="field-label" for="repo-name">Repository</label>
-                    <input
-                      id="repo-name"
-                      type="text"
-                      class="field-input"
-                      value="Dr.-Mujtaba-Ashraf-Qureshi-portfolio"
-                      required
-                    />
-                  </div>
-                  <div class="field-group">
-                    <label class="field-label" for="repo-branch">Branch</label>
-                    <input
-                      id="repo-branch"
-                      type="text"
-                      class="field-input"
-                      value="main"
-                      required
-                    />
-                  </div>
-                  <div class="field-group">
-                    <label class="field-label" for="repo-path">Data File</label>
-                    <input
-                      id="repo-path"
-                      type="text"
-                      class="field-input"
-                      value="assets/portfolio-data.json"
-                      required
-                    />
-                  </div>
-                </div>
-              </details>
-
               <div class="auth-actions">
                 <button id="login-submit" type="submit" class="btn btn--primary btn--full">
-                  Sign In &amp; Load Portfolio
+                  Sign In to Admin
+                </button>
+                <button id="reset-pwd-btn" type="button" class="btn btn--ghost btn--full">
+                  Forgot Password? Send Reset Email
                 </button>
                 <button id="offline-btn" type="button" class="btn btn--outline btn--full">
                   Open Local / Offline JSON Editor
@@ -128,20 +85,20 @@
             </form>
 
             <details class="setup-guide">
-              <summary class="setup-summary">How to create a GitHub token (one-time setup)</summary>
+              <summary class="setup-summary">First-time admin account setup</summary>
               <ol class="setup-steps">
                 <li>
-                  Sign in to GitHub and go to <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.
+                  Open Firebase Console for project <code>dr-mujtaba-portfolio</code> →
+                  <strong>Authentication → Users</strong> and add <code>mujtaba170@gmail.com</code>
+                  or <code>aazimamin870@gmail.com</code> with a strong password.
                 </li>
                 <li>
-                  Click <strong>Generate new token</strong>, give it a name (e.g. <em>Portfolio Admin</em>), and set an expiration.
+                  Sign in here with that email and password.
                 </li>
                 <li>
-                  Under <strong>Repository access</strong>, pick <strong>Only select repositories</strong> and choose
-                  <code>Dr.-Mujtaba-Ashraf-Qureshi-portfolio</code>.
-                </li>
-                <li>
-                  Under <strong>Permissions → Repository permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>, generate the token, and paste it above.
+                  If your email isn't verified yet, click <strong>Send Verification Email</strong>
+                  in the dashboard banner and click the link in your inbox once so Firestore
+                  security rules authorize live writes.
                 </li>
               </ol>
             </details>
@@ -164,20 +121,8 @@
           </div>
 
           <div class="dash-controls">
-            <div id="commit-wrap" class="commit-input-wrap">
-              <label class="sr-only" for="commit-message">Commit message</label>
-              <input
-                id="commit-message"
-                type="text"
-                class="field-input field-input--compact"
-                value="Update portfolio content"
-                maxlength="140"
-                placeholder="Commit message..."
-              />
-            </div>
-
             <button id="publish-btn" type="button" class="btn btn--primary">
-              Publish to GitHub
+              Save &amp; Publish Live
             </button>
             <button id="discard-btn" type="button" class="btn btn--outline" disabled>
               Discard
@@ -195,6 +140,21 @@
             </button>
           </div>
         </header>
+
+        <div id="verify-banner" class="banner banner--warn dash-banner" role="alert" hidden>
+          <span>
+            Email verification is required by Firestore security rules before publishing live
+            changes.
+          </span>
+          <div class="banner-actions">
+            <button id="send-verify-btn" type="button" class="btn btn--outline btn--sm">
+              Send Verification Email
+            </button>
+            <button id="refresh-verify-btn" type="button" class="btn btn--primary btn--sm">
+              I've Verified — Refresh
+            </button>
+          </div>
+        </div>
 
         <div id="status-banner" class="banner dash-banner" role="status" aria-live="polite" hidden></div>
 
@@ -228,6 +188,7 @@
       </div>
     </div>
 
+    <script src="assets/firebase-client.js"></script>
     <script src="assets/admin.js"></script>
   </body>
 </html>

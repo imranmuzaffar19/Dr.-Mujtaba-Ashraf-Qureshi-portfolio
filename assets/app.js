@@ -944,16 +944,37 @@
     });
   }
 
-  if (typeof window.fetch === 'function' && window.location.protocol !== 'file:') {
-    window.fetch('assets/portfolio-data.json', { cache: 'no-store' })
+  function loadFallbackJson() {
+    return window.fetch('assets/portfolio-data.json', { cache: 'no-store' })
       .then(function (res) {
         if (!res.ok) throw new Error('Portfolio data load failed');
         return res.json();
       })
-      .then(applyPortfolioData)
-      .catch(function () {
+      .then(applyPortfolioData);
+  }
+
+  if (typeof window.fetch === 'function' && window.location.protocol !== 'file:') {
+    var fb = window.PORTFOLIO_FIREBASE;
+    if (fb && typeof fb.loadPortfolio === 'function') {
+      fb.loadPortfolio()
+        .then(function (result) {
+          if (result && result.exists && result.data) {
+            applyPortfolioData(result.data);
+            return null;
+          }
+          return loadFallbackJson();
+        })
+        .catch(function () {
+          return loadFallbackJson();
+        })
+        .catch(function () {
+          /* Fallback to static progressive-enhancement HTML and assets/publications.js */
+        });
+    } else {
+      loadFallbackJson().catch(function () {
         /* Fallback to static progressive-enhancement HTML and assets/publications.js */
       });
+    }
   }
 
   /* ---------- Copy Email Action (non-blocking inline feedback) ---------- */

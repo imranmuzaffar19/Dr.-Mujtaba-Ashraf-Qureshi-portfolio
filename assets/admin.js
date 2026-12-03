@@ -1,8 +1,8 @@
-/* Portfolio Admin Console (strictly CSP-safe, DOM-safe, memory-only PAT) */
+/* Portfolio Admin Console (strictly CSP-safe, DOM-safe, memory-only Firebase session) */
 (function () {
   'use strict';
 
-  var GH_API_BASE = 'https://api.github.com/repos/';
+  var ADMIN_EMAILS = ['mujtaba170@gmail.com', 'aazimamin870@gmail.com'];
   var MAX_JSON_BYTES = 1024 * 1024;
   var ICON_OPTIONS = [
     { value: 'heart-pulse', label: 'Heart / Biomedical' },
@@ -16,16 +16,15 @@
     { value: 'book', label: 'Textbooks / Pedagogy' }
   ];
 
-  // TODO(security): Static GitHub Pages has no server-side BFF to issue HttpOnly cookies.
-  // Keep the GitHub Personal Access Token strictly in volatile JS closure memory only
-  // (never localStorage or sessionStorage) and clear + reload on sign out.
+  // TODO(security): Static hosting has no server-side BFF to issue HttpOnly session cookies.
+  // Keep Firebase Auth ID/refresh tokens strictly in volatile JS closure memory only
+  // (never browser storage) and clear + reload on sign out.
   var state = {
-    token: '',
-    owner: '',
-    repo: '',
-    branch: '',
-    path: '',
-    sha: '',
+    idToken: '',
+    refreshToken: '',
+    tokenExpiresAt: 0,
+    userEmail: '',
+    emailVerified: false,
     offline: false,
     data: null,
     initialSnapshot: '',
@@ -39,22 +38,21 @@
     authView: document.getElementById('auth-view'),
     dashboardView: document.getElementById('dashboard-view'),
     loginForm: document.getElementById('login-form'),
-    loginUsername: document.getElementById('login-username'),
-    loginToken: document.getElementById('login-token'),
-    repoOwner: document.getElementById('repo-owner'),
-    repoName: document.getElementById('repo-name'),
-    repoBranch: document.getElementById('repo-branch'),
-    repoPath: document.getElementById('repo-path'),
+    loginEmail: document.getElementById('login-email'),
+    loginPassword: document.getElementById('login-password'),
     authError: document.getElementById('auth-error'),
+    authInfo: document.getElementById('auth-info'),
     loginSubmit: document.getElementById('login-submit'),
+    resetPwdBtn: document.getElementById('reset-pwd-btn'),
     offlineBtn: document.getElementById('offline-btn'),
     connBadge: document.getElementById('conn-badge'),
     dirtyBadge: document.getElementById('dirty-badge'),
-    commitWrap: document.getElementById('commit-wrap'),
-    commitMessage: document.getElementById('commit-message'),
     publishBtn: document.getElementById('publish-btn'),
     discardBtn: document.getElementById('discard-btn'),
     logoutBtn: document.getElementById('logout-btn'),
+    verifyBanner: document.getElementById('verify-banner'),
+    sendVerifyBtn: document.getElementById('send-verify-btn'),
+    refreshVerifyBtn: document.getElementById('refresh-verify-btn'),
     statusBanner: document.getElementById('status-banner'),
     adminNav: document.getElementById('admin-nav'),
     editorPanel: document.getElementById('editor-panel'),
@@ -65,12 +63,16 @@
     modalConfirm: document.getElementById('modal-confirm')
   };
 
-  /* ---------- Safe DOM & Encoding Utilities ---------- */
+  /* ---------- Safe DOM & Session Utilities ---------- */
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
     if (text !== undefined && text !== null) node.textContent = String(text);
     return node;
+  }
+
+  function isAuthorizedAdminEmail(email) {
+    return typeof email === 'string' && ADMIN_EMAILS.indexOf(email.trim().toLowerCase()) !== -1;
   }
 
   function isSafeHttpUrl(rawUrl) {
@@ -83,43 +85,6 @@
     }
   }
 
-  function isValidSlug(val) {
-    return typeof val === 'string' && /^[A-Za-z0-9._-]{1,100}$/.test(val.trim());
-  }
-
-  function isValidBranch(val) {
-    return typeof val === 'string' && /^[A-Za-z0-9._\/-]{1,100}$/.test(val.trim()) && val.indexOf('..') === -1;
-  }
-
-  function isValidRepoPath(val) {
-    if (typeof val !== 'string') return false;
-    var trimmed = val.trim();
-    if (!trimmed || trimmed.charAt(0) === '/' || trimmed.indexOf('..') !== -1 || trimmed.indexOf('\\') !== -1) {
-      return false;
-    }
-    return /^[A-Za-z0-9._\/-]{1,200}$/.test(trimmed);
-  }
-
-  function utf8ToBase64(text) {
-    var bytes = new TextEncoder().encode(text);
-    var binary = '';
-    var chunkSize = 0x8000;
-    for (var i = 0; i < bytes.length; i += chunkSize) {
-      binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
-    }
-    return window.btoa(binary);
-  }
-
-  function base64ToUtf8(b64) {
-    var clean = String(b64 || '').replace(/\s+/g, '');
-    var binary = window.atob(clean);
-    var bytes = new Uint8Array(binary.length);
-    for (var i = 0; i < binary.length; i++) {
-      bytes[i] = binary.charCodeAt(i);
-    }
-    return new TextDecoder('utf-8').decode(bytes);
-  }
-
   function serializeData(data) {
     return JSON.stringify(data, null, 2) + '\n';
   }
@@ -130,8 +95,22 @@
       dom.authError.hidden = true;
       return;
     }
+    dom.authInfo.textContent = '';
+    dom.authInfo.hidden = true;
     dom.authError.textContent = msg;
     dom.authError.hidden = false;
+  }
+
+  function setAuthInfo(msg) {
+    if (!msg) {
+      dom.authInfo.textContent = '';
+      dom.authInfo.hidden = true;
+      return;
+    }
+    dom.authError.textContent = '';
+    dom.authError.hidden = true;
+    dom.authInfo.textContent = msg;
+    dom.authInfo.hidden = false;
   }
 
   function setStatus(kind, message, actionNode) {
@@ -379,98 +358,54 @@
     return '';
   }
 
-  /* ---------- GitHub REST API Client ---------- */
-  function buildRepoEndpoint(suffix) {
-    var owner = encodeURIComponent(state.owner);
-    var repo = encodeURIComponent(state.repo);
-    return GH_API_BASE + owner + '/' + repo + (suffix || '');
-  }
-
-  function buildContentsEndpoint(includeRef) {
-    var encodedPath = state.path.split('/').map(encodeURIComponent).join('/');
-    var refQuery = includeRef ? ('?ref=' + encodeURIComponent(state.branch)) : '';
-    return buildRepoEndpoint('/contents/' + encodedPath + refQuery);
-  }
-
-  function ghFetch(url, options) {
-    var opts = options || {};
-    var headers = {
-      Accept: 'application/vnd.github+json',
-      Authorization: 'Bearer ' + state.token,
-      'X-GitHub-Api-Version': '2022-11-28'
-    };
-    if (opts.body) {
-      headers['Content-Type'] = 'application/json';
+  /* ---------- Firebase Auth & Firestore Helpers ---------- */
+  function fb() {
+    if (!window.PORTFOLIO_FIREBASE) {
+      throw new Error('Firebase client module failed to load.');
     }
-    return window.fetch(url, {
-      method: opts.method || 'GET',
-      headers: headers,
-      body: opts.body || undefined,
-      cache: 'no-store'
+    return window.PORTFOLIO_FIREBASE;
+  }
+
+  function ensureFreshIdToken() {
+    if (!state.idToken) {
+      return Promise.reject(new Error('Not signed in.'));
+    }
+    if (Date.now() < state.tokenExpiresAt - 120000) {
+      return Promise.resolve(state.idToken);
+    }
+    if (!state.refreshToken) {
+      return Promise.reject(new Error('Session expired. Please sign in again.'));
+    }
+    return fb().refreshIdToken(state.refreshToken).then(function (refreshed) {
+      state.idToken = refreshed.idToken;
+      state.refreshToken = refreshed.refreshToken;
+      state.tokenExpiresAt = Date.now() + refreshed.expiresIn * 1000;
+      return state.idToken;
     });
   }
 
-  function loadFromGitHub() {
-    return ghFetch(buildRepoEndpoint(''))
+  function fetchSeedPortfolioJson() {
+    return window.fetch('assets/portfolio-data.json', { cache: 'no-store' })
       .then(function (res) {
-        if (res.status === 401) throw new Error('Authentication failed: token is invalid or expired.');
-        if (res.status === 404) throw new Error('Repository not found or token lacks access to this repository.');
-        if (!res.ok) throw new Error('GitHub returned status ' + res.status + ' when verifying repository.');
+        if (!res.ok) throw new Error('Could not load local portfolio-data.json fallback.');
         return res.json();
       })
-      .then(function (repoInfo) {
-        var perms = repoInfo && repoInfo.permissions;
-        if (!perms || (!perms.push && !perms.admin && !perms.maintain)) {
-          throw new Error('Access denied: token must have Contents Read and Write permission on this repository.');
-        }
-        if (repoInfo && repoInfo.owner && isValidSlug(repoInfo.owner.login) && isValidSlug(repoInfo.name)) {
-          state.owner = repoInfo.owner.login;
-          state.repo = repoInfo.name;
-        }
-        return ghFetch(buildContentsEndpoint(true));
-      })
-      .then(function (res) {
-        if (res.status === 404) {
-          throw new Error('Data file "' + state.path + '" was not found on branch "' + state.branch + '".');
-        }
-        if (!res.ok) throw new Error('Failed to load portfolio data (HTTP ' + res.status + ').');
-        return res.json();
-      })
-      .then(function (fileObj) {
-        if (!fileObj || typeof fileObj.content !== 'string' || typeof fileObj.sha !== 'string') {
-          throw new Error('Unexpected response format from GitHub Contents API.');
-        }
-        var decoded = base64ToUtf8(fileObj.content);
-        var parsed = JSON.parse(decoded);
-        return { sha: fileObj.sha, data: normalizePortfolioData(parsed) };
-      });
+      .then(normalizePortfolioData);
   }
 
-  function saveToGitHub(commitMsg) {
-    var jsonText = serializeData(state.data);
-    var payload = {
-      message: commitMsg || 'Update portfolio content',
-      content: utf8ToBase64(jsonText),
-      sha: state.sha,
-      branch: state.branch
-    };
-    return ghFetch(buildContentsEndpoint(false), {
-      method: 'PUT',
-      body: JSON.stringify(payload)
-    }).then(function (res) {
-      return res.json().catch(function () { return {}; }).then(function (body) {
-        if (res.status === 409) {
-          var conflictErr = new Error('Remote conflict: the portfolio file changed on GitHub since you loaded it.');
-          conflictErr.isConflict = true;
-          throw conflictErr;
-        }
-        if (!res.ok) {
-          var apiMsg = body && typeof body.message === 'string' ? body.message : ('HTTP ' + res.status);
-          throw new Error('Publish failed: ' + apiMsg);
-        }
-        return { body: body, jsonText: jsonText };
+  function loadInitialFirebasePortfolio() {
+    return fb().loadPortfolio().then(function (result) {
+      if (result && result.exists && result.data) {
+        return { data: normalizePortfolioData(result.data), fromSeed: false };
+      }
+      return fetchSeedPortfolioJson().then(function (seed) {
+        return { data: seed, fromSeed: true };
       });
     });
+  }
+
+  function syncVerifyBanner() {
+    dom.verifyBanner.hidden = state.offline || state.emailVerified;
   }
 
   /* ---------- Dirty State & UI Sync ---------- */
@@ -503,12 +438,11 @@
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    setStatus('success', 'Downloaded portfolio-data.json. Replace assets/portfolio-data.json and push if editing offline.');
+    setStatus('success', 'Downloaded portfolio-data.json. Replace assets/portfolio-data.json if editing offline.');
   }
 
-  function enterDashboard(loadedData, sha, isOffline) {
+  function enterDashboard(loadedData, isOffline) {
     state.data = loadedData;
-    state.sha = sha || '';
     state.offline = Boolean(isOffline);
     state.initialSnapshot = serializeData(loadedData);
     state.dirty = false;
@@ -518,14 +452,13 @@
 
     if (state.offline) {
       dom.connBadge.textContent = 'Offline JSON Mode';
-      dom.commitWrap.hidden = true;
       dom.publishBtn.textContent = 'Download JSON';
     } else {
-      dom.connBadge.textContent = state.owner + '/' + state.repo + ' (' + state.branch + ')';
-      dom.commitWrap.hidden = false;
-      dom.publishBtn.textContent = 'Publish to GitHub';
+      dom.connBadge.textContent = 'Firebase: ' + fb().config.projectId + ' (' + state.userEmail + ')';
+      dom.publishBtn.textContent = 'Save & Publish Live';
     }
 
+    syncVerifyBanner();
     updateDirtyState();
     renderNav();
     renderEditor();
@@ -1421,13 +1354,13 @@
           }
           showConfirmModal(
             'Replace Current Draft?',
-            'Importing "' + file.name + '" will replace your current in-editor draft. Click Publish to save it to GitHub.',
+            'Importing "' + file.name + '" will replace your current in-editor draft. Click Save & Publish Live to save it to Firebase.',
             'Import Data',
             function () {
               state.data = normalized;
               markDirty();
               renderEditor();
-              setStatus('info', 'Imported data from "' + file.name + '". Review changes and click Publish to GitHub.');
+              setStatus('info', 'Imported data from "' + file.name + '". Review changes and click Save & Publish Live.');
             }
           );
         } catch (_e) {
@@ -1463,48 +1396,129 @@
     if (state.busy) return;
     setAuthError('');
 
-    var token = dom.loginToken.value.trim();
-    var owner = dom.repoOwner.value.trim();
-    var repo = dom.repoName.value.trim();
-    var branch = dom.repoBranch.value.trim();
-    var path = dom.repoPath.value.trim();
-
-    if (!token) {
-      setAuthError('Please enter your GitHub Personal Access Token.');
-      return;
-    }
-    if (!isValidSlug(owner) || !isValidSlug(repo)) {
-      setAuthError('Repository owner and name may only contain letters, numbers, dots, underscores, or hyphens.');
-      return;
-    }
-    if (!isValidBranch(branch) || !isValidRepoPath(path)) {
-      setAuthError('Branch name or data file path contains invalid characters.');
+    var email = dom.loginEmail.value.trim();
+    var password = dom.loginPassword.value;
+    if (!email || !password) {
+      setAuthError('Please enter both your email and password.');
       return;
     }
 
-    state.token = token;
-    state.owner = owner;
-    state.repo = repo;
-    state.branch = branch;
-    state.path = path;
     state.busy = true;
     dom.loginSubmit.disabled = true;
-    dom.loginSubmit.textContent = 'Verifying & Loading...';
+    dom.loginSubmit.textContent = 'Signing in...';
 
-    loadFromGitHub()
-      .then(function (result) {
-        dom.loginToken.value = '';
-        enterDashboard(result.data, result.sha, false);
-        setStatus('info', 'Loaded live portfolio data from GitHub. Make your edits and click Publish to GitHub.');
+    fb().signIn(email, password)
+      .then(function (authRes) {
+        var signedEmail = String(authRes.email || email).trim().toLowerCase();
+        if (!isAuthorizedAdminEmail(signedEmail)) {
+          throw new Error('Access denied: this email is not authorized for portfolio admin access.');
+        }
+        state.idToken = authRes.idToken || '';
+        state.refreshToken = authRes.refreshToken || '';
+        state.tokenExpiresAt = Date.now() + (Number(authRes.expiresIn) || 3600) * 1000;
+        state.userEmail = signedEmail;
+        return fb().lookupUser(state.idToken);
+      })
+      .then(function (user) {
+        state.emailVerified = Boolean(user.emailVerified);
+        return loadInitialFirebasePortfolio();
+      })
+      .then(function (loaded) {
+        dom.loginPassword.value = '';
+        enterDashboard(loaded.data, false);
+        if (loaded.fromSeed) {
+          setStatus('info', 'Connected to Firebase. Loaded initial template from assets/portfolio-data.json — click Save & Publish Live to initialize Firestore.');
+        } else {
+          setStatus('info', 'Loaded live portfolio data from Cloud Firestore.');
+        }
       })
       .catch(function (err) {
-        state.token = '';
-        setAuthError(err && err.message ? err.message : 'Unable to authenticate with GitHub.');
+        state.idToken = '';
+        state.refreshToken = '';
+        state.tokenExpiresAt = 0;
+        state.userEmail = '';
+        state.emailVerified = false;
+        setAuthError(err && err.message ? err.message : 'Unable to sign in with Firebase.');
       })
       .finally(function () {
         state.busy = false;
         dom.loginSubmit.disabled = false;
-        dom.loginSubmit.textContent = 'Sign In & Load Portfolio';
+        dom.loginSubmit.textContent = 'Sign In to Admin';
+      });
+  });
+
+  dom.resetPwdBtn.addEventListener('click', function () {
+    if (state.busy) return;
+    var email = dom.loginEmail.value.trim();
+    if (!email) {
+      setAuthError('Enter your admin email address first, then click Forgot Password.');
+      return;
+    }
+    state.busy = true;
+    dom.resetPwdBtn.disabled = true;
+    fb().sendPasswordReset(email)
+      .then(function () {
+        setAuthInfo('If an account exists for ' + email + ', a password reset email has been sent.');
+      })
+      .catch(function (err) {
+        setAuthError(err && err.message ? err.message : 'Could not send password reset email.');
+      })
+      .finally(function () {
+        state.busy = false;
+        dom.resetPwdBtn.disabled = false;
+      });
+  });
+
+  dom.sendVerifyBtn.addEventListener('click', function () {
+    if (state.busy || state.offline) return;
+    state.busy = true;
+    dom.sendVerifyBtn.disabled = true;
+    ensureFreshIdToken()
+      .then(function (token) {
+        return fb().sendVerificationEmail(token);
+      })
+      .then(function () {
+        setStatus('info', 'Verification email sent to ' + state.userEmail + '. Click the link in your inbox, then click "I\'ve Verified — Refresh".');
+      })
+      .catch(function (err) {
+        setStatus('error', err && err.message ? err.message : 'Could not send verification email.');
+      })
+      .finally(function () {
+        state.busy = false;
+        dom.sendVerifyBtn.disabled = false;
+      });
+  });
+
+  dom.refreshVerifyBtn.addEventListener('click', function () {
+    if (state.busy || state.offline) return;
+    state.busy = true;
+    dom.refreshVerifyBtn.disabled = true;
+    ensureFreshIdToken()
+      .then(function () {
+        if (!state.refreshToken) throw new Error('Please sign out and sign back in.');
+        return fb().refreshIdToken(state.refreshToken);
+      })
+      .then(function (refreshed) {
+        state.idToken = refreshed.idToken;
+        state.refreshToken = refreshed.refreshToken;
+        state.tokenExpiresAt = Date.now() + refreshed.expiresIn * 1000;
+        return fb().lookupUser(state.idToken);
+      })
+      .then(function (user) {
+        state.emailVerified = Boolean(user.emailVerified);
+        syncVerifyBanner();
+        if (state.emailVerified) {
+          setStatus('success', 'Email verified! You can now Save & Publish Live to Cloud Firestore.');
+        } else {
+          setStatus('error', 'Email is still marked unverified. Please click the verification link in your inbox and try again.');
+        }
+      })
+      .catch(function (err) {
+        setStatus('error', err && err.message ? err.message : 'Could not refresh verification status.');
+      })
+      .finally(function () {
+        state.busy = false;
+        dom.refreshVerifyBtn.disabled = false;
       });
   });
 
@@ -1514,18 +1528,14 @@
     state.busy = true;
     dom.offlineBtn.disabled = true;
 
-    window.fetch('assets/portfolio-data.json', { cache: 'no-store' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('Could not load local JSON.');
-        return res.json();
-      })
-      .then(function (raw) {
-        enterDashboard(normalizePortfolioData(raw), '', true);
+    fetchSeedPortfolioJson()
+      .then(function (loaded) {
+        enterDashboard(loaded, true);
         setStatus('info', 'Opened in Offline JSON Mode. When done, click Download JSON to save assets/portfolio-data.json.');
       })
       .catch(function () {
         var emptyTemplate = normalizePortfolioData({});
-        enterDashboard(emptyTemplate, '', true);
+        enterDashboard(emptyTemplate, true);
         state.activeTab = 'backup';
         renderNav();
         renderEditor();
@@ -1549,52 +1559,27 @@
       return;
     }
 
-    var commitMsg = (dom.commitMessage.value || '').trim() || 'Update portfolio content';
     state.busy = true;
     dom.publishBtn.disabled = true;
     dom.discardBtn.disabled = true;
     dom.publishBtn.textContent = 'Publishing...';
 
-    saveToGitHub(commitMsg)
-      .then(function (res) {
-        var newSha = res.body && res.body.content && typeof res.body.content.sha === 'string'
-          ? res.body.content.sha
-          : state.sha;
-        state.sha = newSha;
-        state.initialSnapshot = res.jsonText;
+    ensureFreshIdToken()
+      .then(function (token) {
+        return fb().savePortfolio(token, state.data);
+      })
+      .then(function () {
+        state.initialSnapshot = serializeData(state.data);
         updateDirtyState();
-
-        var commitUrl = res.body && res.body.commit && res.body.commit.html_url;
-        var linkNode = null;
-        if (isSafeHttpUrl(commitUrl)) {
-          linkNode = el('a', 'btn btn--outline btn--sm', 'View Commit');
-          linkNode.href = commitUrl;
-          linkNode.target = '_blank';
-          linkNode.rel = 'noopener noreferrer';
-        }
-        setStatus('success', 'Published to GitHub! Live GitHub Pages site updates within ~30–60 seconds.', linkNode);
+        setStatus('success', 'Published live to Cloud Firestore! Visitors see your updates immediately.');
       })
       .catch(function (err) {
-        if (err && err.isConflict) {
-          var reloadBtn = el('button', 'btn btn--outline btn--sm', 'Reload Latest from GitHub');
-          reloadBtn.type = 'button';
-          reloadBtn.addEventListener('click', function () {
-            loadFromGitHub().then(function (fresh) {
-              enterDashboard(fresh.data, fresh.sha, false);
-              setStatus('info', 'Reloaded latest data from GitHub.');
-            }).catch(function (reloadErr) {
-              setStatus('error', reloadErr && reloadErr.message ? reloadErr.message : 'Failed to reload.');
-            });
-          });
-          setStatus('error', err.message, reloadBtn);
-        } else {
-          setStatus('error', err && err.message ? err.message : 'Failed to publish updates.');
-        }
+        setStatus('error', err && err.message ? err.message : 'Failed to publish updates to Firestore.');
       })
       .finally(function () {
         state.busy = false;
         dom.publishBtn.disabled = false;
-        dom.publishBtn.textContent = state.offline ? 'Download JSON' : 'Publish to GitHub';
+        dom.publishBtn.textContent = state.offline ? 'Download JSON' : 'Save & Publish Live';
         updateDirtyState();
       });
   });
@@ -1617,12 +1602,15 @@
 
   dom.logoutBtn.addEventListener('click', function () {
     function performSignOut() {
-      state.token = '';
+      state.idToken = '';
+      state.refreshToken = '';
+      state.tokenExpiresAt = 0;
+      state.userEmail = '';
+      state.emailVerified = false;
       state.data = null;
-      state.sha = '';
       state.initialSnapshot = '';
       state.dirty = false;
-      dom.loginToken.value = '';
+      dom.loginPassword.value = '';
       window.location.replace('admin.html');
     }
     if (state.dirty) {

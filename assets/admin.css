@@ -300,6 +300,18 @@ code {
   color: var(--primary);
 }
 
+.banner--warn {
+  background-color: var(--warn-bg);
+  border-color: #fde68a;
+  color: var(--warn);
+}
+
+.banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
 /* Auth Screen */
 .auth-shell {
   min-height: 100vh;
