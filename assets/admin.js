@@ -25,7 +25,6 @@
     tokenExpiresAt: 0,
     userEmail: '',
     emailVerified: false,
-    offline: false,
     data: null,
     initialSnapshot: '',
     activeTab: 'hero',
@@ -44,7 +43,6 @@
     authInfo: document.getElementById('auth-info'),
     loginSubmit: document.getElementById('login-submit'),
     resetPwdBtn: document.getElementById('reset-pwd-btn'),
-    offlineBtn: document.getElementById('offline-btn'),
     connBadge: document.getElementById('conn-badge'),
     dirtyBadge: document.getElementById('dirty-badge'),
     publishBtn: document.getElementById('publish-btn'),
@@ -459,7 +457,7 @@
   }
 
   function syncVerifyBanner() {
-    dom.verifyBanner.hidden = state.offline || state.emailVerified;
+    dom.verifyBanner.hidden = state.emailVerified;
   }
 
   /* ---------- Dirty State & UI Sync ---------- */
@@ -495,22 +493,16 @@
     setStatus('success', 'Downloaded portfolio-data.json. Replace assets/portfolio-data.json if editing offline.');
   }
 
-  function enterDashboard(loadedData, isOffline) {
+  function enterDashboard(loadedData) {
     state.data = loadedData;
-    state.offline = Boolean(isOffline);
     state.initialSnapshot = serializeData(loadedData);
     state.dirty = false;
 
     dom.authView.hidden = true;
     dom.dashboardView.hidden = false;
 
-    if (state.offline) {
-      dom.connBadge.textContent = 'Offline JSON Mode';
-      dom.publishBtn.textContent = 'Download JSON';
-    } else {
-      dom.connBadge.textContent = 'Firebase: ' + fb().config.projectId + ' (' + state.userEmail + ')';
-      dom.publishBtn.textContent = 'Save & Publish Live';
-    }
+    dom.connBadge.textContent = state.userEmail;
+    dom.publishBtn.textContent = 'Save & Publish Live';
 
     syncVerifyBanner();
     updateDirtyState();
@@ -1644,9 +1636,9 @@
       })
       .then(function (loaded) {
         dom.loginPassword.value = '';
-        enterDashboard(loaded.data, false);
+        enterDashboard(loaded.data);
         if (loaded.fromSeed) {
-          setStatus('info', 'Connected to Firebase. Loaded initial template from assets/portfolio-data.json — click Save & Publish Live to initialize Firestore.');
+          setStatus('info', 'Loaded initial template. Click Save & Publish Live to publish to Firestore.');
         } else {
           setStatus('info', 'Loaded live portfolio data from Cloud Firestore.');
         }
@@ -1662,7 +1654,7 @@
       .finally(function () {
         state.busy = false;
         dom.loginSubmit.disabled = false;
-        dom.loginSubmit.textContent = 'Sign In to Admin';
+        dom.loginSubmit.textContent = 'Sign In';
       });
   });
 
@@ -1689,7 +1681,7 @@
   });
 
   dom.sendVerifyBtn.addEventListener('click', function () {
-    if (state.busy || state.offline) return;
+    if (state.busy) return;
     state.busy = true;
     dom.sendVerifyBtn.disabled = true;
     ensureFreshIdToken()
@@ -1709,7 +1701,7 @@
   });
 
   dom.refreshVerifyBtn.addEventListener('click', function () {
-    if (state.busy || state.offline) return;
+    if (state.busy) return;
     state.busy = true;
     dom.refreshVerifyBtn.disabled = true;
     ensureFreshIdToken()
@@ -1741,37 +1733,8 @@
       });
   });
 
-  dom.offlineBtn.addEventListener('click', function () {
-    if (state.busy) return;
-    setAuthError('');
-    state.busy = true;
-    dom.offlineBtn.disabled = true;
-
-    fetchSeedPortfolioJson()
-      .then(function (loaded) {
-        enterDashboard(loaded, true);
-        setStatus('info', 'Opened in Offline JSON Mode. When done, click Download JSON to save assets/portfolio-data.json.');
-      })
-      .catch(function () {
-        var emptyTemplate = normalizePortfolioData({});
-        enterDashboard(emptyTemplate, true);
-        state.activeTab = 'backup';
-        renderNav();
-        renderEditor();
-        setStatus('info', 'Local fetch is restricted on file:// URLs. Import your assets/portfolio-data.json file below to begin editing.');
-      })
-      .finally(function () {
-        state.busy = false;
-        dom.offlineBtn.disabled = false;
-      });
-  });
-
   dom.publishBtn.addEventListener('click', function () {
     if (state.busy || !state.data) return;
-    if (state.offline) {
-      downloadJsonFile();
-      return;
-    }
     var validationErr = validatePortfolioData(state.data);
     if (validationErr) {
       setStatus('error', validationErr);
@@ -1798,7 +1761,7 @@
       .finally(function () {
         state.busy = false;
         dom.publishBtn.disabled = false;
-        dom.publishBtn.textContent = state.offline ? 'Download JSON' : 'Save & Publish Live';
+        dom.publishBtn.textContent = 'Save & Publish Live';
         updateDirtyState();
       });
   });

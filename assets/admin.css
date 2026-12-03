@@ -344,7 +344,7 @@ code {
 
 .auth-card {
   width: 100%;
-  max-width: 34rem;
+  max-width: 26rem;
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: 1rem;
@@ -367,44 +367,10 @@ code {
   color: var(--primary);
 }
 
-.auth-desc {
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
 .auth-form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-}
-
-.repo-details,
-.setup-guide {
-  border: 1px solid var(--border);
-  border-radius: 0.65rem;
-  padding: 0.75rem 1rem;
-  background-color: #f8fafc;
-}
-
-.repo-summary,
-.setup-summary {
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--primary);
-}
-
-.repo-grid {
-  margin-top: 0.9rem;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-@media (max-width: 540px) {
-  .repo-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .auth-actions {
@@ -412,16 +378,6 @@ code {
   flex-direction: column;
   gap: 0.6rem;
   margin-top: 0.25rem;
-}
-
-.setup-steps {
-  margin: 0.75rem 0 0;
-  padding-left: 1.25rem;
-  font-size: 0.825rem;
-  color: #475569;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
 }
 
 /* Dashboard Layout */

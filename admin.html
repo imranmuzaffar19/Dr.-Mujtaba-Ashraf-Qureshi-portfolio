@@ -26,29 +26,22 @@
             <div class="auth-header">
               <span class="crest-badge" aria-hidden="true">MAQ</span>
               <div>
-                <p class="eyebrow">Firebase Portfolio CMS</p>
-                <h1 id="auth-heading" class="auth-title">Portfolio Admin Access</h1>
+                <h1 id="auth-heading" class="auth-title">Portfolio Admin</h1>
               </div>
             </div>
-
-            <p class="auth-desc">
-              Sign in with your authorized admin email and password to edit profile details,
-              publications, research, projects, and publish live updates immediately via Cloud
-              Firestore.
-            </p>
 
             <div id="auth-error" class="banner banner--error" role="alert" hidden></div>
             <div id="auth-info" class="banner banner--info" role="status" hidden></div>
 
             <form id="login-form" class="auth-form">
               <div class="field-group">
-                <label class="field-label" for="login-email">Admin Email</label>
+                <label class="field-label" for="login-email">Email</label>
                 <input
                   id="login-email"
                   name="username"
                   type="email"
                   class="field-input"
-                  placeholder="mujtaba170@gmail.com"
+                  placeholder="Enter your email"
                   autocomplete="username"
                   required
                 />
@@ -61,47 +54,21 @@
                   name="password"
                   type="password"
                   class="field-input"
-                  placeholder="Enter your admin password"
+                  placeholder="Enter your password"
                   autocomplete="current-password"
                   required
                 />
-                <p class="field-hint">
-                  Session credentials stay strictly in active browser memory (never saved to
-                  browser storage or source code).
-                </p>
               </div>
 
               <div class="auth-actions">
                 <button id="login-submit" type="submit" class="btn btn--primary btn--full">
-                  Sign In to Admin
+                  Sign In
                 </button>
                 <button id="reset-pwd-btn" type="button" class="btn btn--ghost btn--full">
-                  Forgot Password? Send Reset Email
-                </button>
-                <button id="offline-btn" type="button" class="btn btn--outline btn--full">
-                  Open Local / Offline JSON Editor
+                  Forgot Password?
                 </button>
               </div>
             </form>
-
-            <details class="setup-guide">
-              <summary class="setup-summary">First-time admin account setup</summary>
-              <ol class="setup-steps">
-                <li>
-                  Open Firebase Console for project <code>dr-mujtaba-portfolio</code> →
-                  <strong>Authentication → Users</strong> and add <code>mujtaba170@gmail.com</code>
-                  or <code>aazimamin870@gmail.com</code> with a strong password.
-                </li>
-                <li>
-                  Sign in here with that email and password.
-                </li>
-                <li>
-                  If your email isn't verified yet, click <strong>Send Verification Email</strong>
-                  in the dashboard banner and click the link in your inbox once so Firestore
-                  security rules authorize live writes.
-                </li>
-              </ol>
-            </details>
           </div>
         </main>
       </section>
