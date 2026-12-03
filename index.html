@@ -126,7 +126,7 @@
                 </div>
 
                 <div data-reveal class="delay-300">
-                  <div class="hero-actions">
+                  <div class="hero-actions" data-bind="hero-actions">
                     <a href="#research" class="btn-primary">
                       View Research
                       <svg
@@ -1275,6 +1275,9 @@
             </div>
           </div>
         </section>
+
+        <!-- Dynamic Custom Sections -->
+        <div id="custom-sections" data-bind="custom-sections"></div>
       </main>
 
       <!-- Footer & Contact -->
@@ -1382,6 +1385,11 @@
                     <span class="cert-pill">Hindi</span>
                     <span class="cert-pill">Kashmiri</span>
                   </div>
+                </div>
+
+                <div class="languages-block" data-bind="contact-links-wrap" hidden>
+                  <h3 class="footer-kicker">Academic Profiles</h3>
+                  <div class="languages-pills" data-bind="contact-links"></div>
                 </div>
               </div>
 

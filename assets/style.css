@@ -2676,6 +2676,42 @@ body.menu-open .site-header {
   color: #1e3a5f;
 }
 
+.profile-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 0.25rem;
+  border: 1px solid #e5e7eb;
+  background-color: #ffffff;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.profile-pill-link:hover {
+  border-color: #00897b;
+  color: #00897b;
+  background-color: #f0fdfa;
+}
+
+.custom-item-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #00897b;
+  letter-spacing: 0.02em;
+}
+
+.custom-item-link:hover {
+  color: #1e3a5f;
+  text-decoration: underline;
+}
+
 /* Footer / Contact */
 .site-footer {
   position: relative;

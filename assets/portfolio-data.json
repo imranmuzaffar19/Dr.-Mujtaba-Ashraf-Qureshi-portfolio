@@ -17,6 +17,7 @@
       { "value": "96.48%", "label": "UGC-NET Percentile" },
       { "value": "₹14.8L", "label": "Consultancy Grants" }
     ],
+    "extraLinks": [],
     "dossier": {
       "crest": "MAQ",
       "rolePill": "Level 10 Faculty",
@@ -537,6 +538,8 @@
     ],
     "email": "mujtaba170@gmail.com",
     "phone": "+91 9906723604",
-    "languages": ["English", "Urdu", "Hindi", "Kashmiri"]
-  }
+    "languages": ["English", "Urdu", "Hindi", "Kashmiri"],
+    "links": []
+  },
+  "customSections": []
 }

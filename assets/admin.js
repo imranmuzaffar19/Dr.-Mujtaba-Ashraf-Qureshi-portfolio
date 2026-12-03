@@ -198,6 +198,9 @@
         stats: asArr(hero.stats).map(function (s) {
           return { value: asStr(s && s.value), label: asStr(s && s.label) };
         }),
+        extraLinks: asArr(hero.extraLinks).map(function (l) {
+          return { label: asStr(l && l.label), url: asStr(l && l.url) };
+        }),
         dossier: {
           crest: asStr(dossier.crest),
           rolePill: asStr(dossier.rolePill),
@@ -314,8 +317,29 @@
         addressLines: asArr(contact.addressLines).map(function (l) { return asStr(l); }),
         email: asStr(contact.email),
         phone: asStr(contact.phone),
-        languages: asArr(contact.languages).map(function (l) { return asStr(l); })
-      }
+        languages: asArr(contact.languages).map(function (l) { return asStr(l); }),
+        links: asArr(contact.links).map(function (l) {
+          return { label: asStr(l && l.label), url: asStr(l && l.url) };
+        })
+      },
+      customSections: asArr(src.customSections).map(function (cs, idx) {
+        return {
+          id: asStr(cs && cs.id, 'custom-' + (idx + 1)),
+          kicker: asStr(cs && cs.kicker),
+          heading: asStr(cs && cs.heading),
+          lead: asStr(cs && cs.lead),
+          layout: cs && cs.layout === 'list' ? 'list' : 'cards',
+          items: asArr(cs && cs.items).map(function (it) {
+            return {
+              title: asStr(it && it.title),
+              badge: asStr(it && it.badge),
+              meta: asStr(it && it.meta),
+              desc: asStr(it && it.desc),
+              link: asStr(it && it.link)
+            };
+          })
+        };
+      })
     };
   }
 
@@ -342,6 +366,36 @@
     for (var k = 0; k < data.projectsSection.items.length; k++) {
       if (!data.projectsSection.items[k].title.trim()) {
         return 'Funded Project #' + (k + 1) + ' is missing a title.';
+      }
+    }
+
+    for (var h = 0; h < data.hero.extraLinks.length; h++) {
+      var hLink = data.hero.extraLinks[h];
+      if (!hLink.label.trim() || !isSafeHttpUrl(hLink.url)) {
+        return 'Hero link #' + (h + 1) + ' requires a label and valid https:// or http:// URL.';
+      }
+    }
+
+    for (var c = 0; c < data.contact.links.length; c++) {
+      var cLink = data.contact.links[c];
+      if (!cLink.label.trim() || !isSafeHttpUrl(cLink.url)) {
+        return 'Academic Profile link #' + (c + 1) + ' requires a label and valid https:// or http:// URL.';
+      }
+    }
+
+    for (var s = 0; s < data.customSections.length; s++) {
+      var cs = data.customSections[s];
+      if (!cs.heading.trim()) {
+        return 'Custom Section #' + (s + 1) + ' requires a heading.';
+      }
+      for (var t = 0; t < cs.items.length; t++) {
+        var it = cs.items[t];
+        if (!it.title.trim()) {
+          return 'Item #' + (t + 1) + ' in "' + cs.heading.trim() + '" requires a title.';
+        }
+        if (it.link && it.link.trim() && !isSafeHttpUrl(it.link)) {
+          return 'Item "' + it.title.trim() + '" in "' + cs.heading.trim() + '" has an invalid URL (must start with https:// or http://).';
+        }
       }
     }
 
@@ -682,7 +736,8 @@
       { id: 'research', label: 'Research Focus', count: d.researchSection.items.length },
       { id: 'projects', label: 'Funded Projects', count: d.projectsSection.items.length },
       { id: 'supervision', label: 'Supervision & Milestones', count: d.supervisionSection.guided.length + d.supervisionSection.milestones.length },
-      { id: 'contact', label: 'Contact & Footer', count: null },
+      { id: 'custom', label: 'Custom Sections', count: d.customSections.length },
+      { id: 'contact', label: 'Contact & Footer', count: d.contact.links.length },
       { id: 'backup', label: 'Backup & Import', count: null }
     ];
   }
@@ -749,6 +804,29 @@
     }));
     sitePanel.appendChild(siteGrid);
     root.appendChild(sitePanel);
+
+    root.appendChild(createObjectArraySection({
+      title: 'Hero Action Buttons (Custom Links)',
+      subtitle: 'Add extra external buttons beside View Research and Contact Me (e.g., Google Scholar, ORCID, CV link).',
+      addLabel: 'Add Hero Link',
+      items: d.hero.extraLinks,
+      createDefault: function () { return { label: 'Google Scholar', url: 'https://' }; },
+      getTitle: function (l) { return l.label || 'Hero Link'; },
+      renderFields: function (grid, l, updateTitle) {
+        grid.appendChild(createField({
+          label: 'Button Label',
+          value: l.label,
+          onChange: function (v) { l.label = v; updateTitle(v || 'Hero Link'); }
+        }));
+        grid.appendChild(createField({
+          label: 'Destination URL',
+          type: 'url',
+          placeholder: 'https://...',
+          value: l.url,
+          onChange: function (v) { l.url = v.trim(); }
+        }));
+      }
+    }));
 
     root.appendChild(createObjectArraySection({
       title: 'Hero Key Metrics',
@@ -1317,6 +1395,146 @@
       items: ct.languages,
       multiline: false
     }));
+
+    root.appendChild(createObjectArraySection({
+      title: 'Academic Profiles & Contact Links',
+      subtitle: 'Add links like Google Scholar, ORCID, LinkedIn, ResearchGate, or Scopus to the Contact section.',
+      addLabel: 'Add Profile Link',
+      items: ct.links,
+      createDefault: function () { return { label: 'Google Scholar', url: 'https://' }; },
+      getTitle: function (l) { return l.label || 'Profile Link'; },
+      renderFields: function (grid, l, updateTitle) {
+        grid.appendChild(createField({
+          label: 'Platform / Link Label',
+          value: l.label,
+          onChange: function (v) { l.label = v; updateTitle(v || 'Profile Link'); }
+        }));
+        grid.appendChild(createField({
+          label: 'Profile URL',
+          type: 'url',
+          placeholder: 'https://...',
+          value: l.url,
+          onChange: function (v) { l.url = v.trim(); }
+        }));
+      }
+    }));
+  }
+
+  function renderCustomSectionsTab(root) {
+    var sections = state.data.customSections;
+    root.appendChild(createObjectArraySection({
+      title: 'Custom Portfolio Sections (' + sections.length + ')',
+      subtitle: 'Create entirely new sections (e.g., Awards & Honors, Patents, Invited Talks, Workshops, Editorial Roles) with unlimited items.',
+      addLabel: 'Add New Section',
+      items: sections,
+      createDefault: function () {
+        return {
+          id: 'custom-' + Date.now(),
+          kicker: 'Highlights',
+          heading: 'Awards & Honors',
+          lead: '',
+          layout: 'cards',
+          items: [{ title: 'New Highlight Item', badge: '2026', meta: '', desc: '', link: '' }]
+        };
+      },
+      getTitle: function (sec) {
+        return (sec.heading || 'Untitled Section') + ' (' + (sec.items ? sec.items.length : 0) + ' items)';
+      },
+      renderFields: function (grid, sec, updateTitle) {
+        grid.appendChild(createField({
+          label: 'Section Heading',
+          value: sec.heading,
+          onChange: function (v) {
+            sec.heading = v;
+            updateTitle((v || 'Untitled Section') + ' (' + (sec.items ? sec.items.length : 0) + ' items)');
+          }
+        }));
+        grid.appendChild(createField({
+          label: 'Kicker (Eyebrow)',
+          value: sec.kicker,
+          placeholder: 'e.g., Recognition',
+          onChange: function (v) { sec.kicker = v; }
+        }));
+        grid.appendChild(createField({
+          label: 'Layout Style',
+          type: 'select',
+          value: sec.layout,
+          options: [
+            { value: 'cards', label: 'Cards Grid (3-column cards)' },
+            { value: 'list', label: 'Compact List (horizontal cards)' }
+          ],
+          onChange: function (v) { sec.layout = v; }
+        }));
+        grid.appendChild(createField({
+          label: 'Section Anchor ID (optional)',
+          value: sec.id,
+          placeholder: 'e.g., awards',
+          onChange: function (v) { sec.id = v.replace(/[^A-Za-z0-9_-]/g, ''); }
+        }));
+        grid.appendChild(createField({
+          label: 'Lead Description (optional)',
+          type: 'textarea',
+          full: true,
+          value: sec.lead,
+          onChange: function (v) { sec.lead = v; }
+        }));
+
+        var nestedWrap = el('div', 'form-grid--full nested-section-wrap');
+        nestedWrap.appendChild(createObjectArraySection({
+          title: 'Items in "' + (sec.heading || 'this section') + '"',
+          subtitle: 'Add entries to display inside this custom section.',
+          addLabel: 'Add Item',
+          items: sec.items,
+          createDefault: function () {
+            return { title: 'New Item', badge: '', meta: '', desc: '', link: '' };
+          },
+          getTitle: function (it) {
+            return (it.badge ? '[' + it.badge + '] ' : '') + (it.title || 'Untitled Item');
+          },
+          renderFields: function (subGrid, it, updateItemTitle) {
+            subGrid.appendChild(createField({
+              label: 'Item Title',
+              value: it.title,
+              onChange: function (v) {
+                it.title = v;
+                updateItemTitle((it.badge ? '[' + it.badge + '] ' : '') + (v || 'Untitled Item'));
+              }
+            }));
+            subGrid.appendChild(createField({
+              label: 'Badge / Year (optional)',
+              value: it.badge,
+              placeholder: 'e.g., 2026 or National',
+              onChange: function (v) {
+                it.badge = v;
+                updateItemTitle((v ? '[' + v + '] ' : '') + (it.title || 'Untitled Item'));
+              }
+            }));
+            subGrid.appendChild(createField({
+              label: 'Subtitle / Organization / Date (optional)',
+              full: true,
+              value: it.meta,
+              onChange: function (v) { it.meta = v; }
+            }));
+            subGrid.appendChild(createField({
+              label: 'Description (optional)',
+              type: 'textarea',
+              full: true,
+              value: it.desc,
+              onChange: function (v) { it.desc = v; }
+            }));
+            subGrid.appendChild(createField({
+              label: 'External Link URL (optional)',
+              type: 'url',
+              full: true,
+              placeholder: 'https://...',
+              value: it.link,
+              onChange: function (v) { it.link = v.trim(); }
+            }));
+          }
+        }));
+        grid.appendChild(nestedWrap);
+      }
+    }));
   }
 
   function renderBackupTab(root) {
@@ -1385,6 +1603,7 @@
     else if (state.activeTab === 'research') renderResearchTab(frag);
     else if (state.activeTab === 'projects') renderProjectsTab(frag);
     else if (state.activeTab === 'supervision') renderSupervisionTab(frag);
+    else if (state.activeTab === 'custom') renderCustomSectionsTab(frag);
     else if (state.activeTab === 'contact') renderContactTab(frag);
     else if (state.activeTab === 'backup') renderBackupTab(frag);
     dom.editorPanel.replaceChildren(frag);

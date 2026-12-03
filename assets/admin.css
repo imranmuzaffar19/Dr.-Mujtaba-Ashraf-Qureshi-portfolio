@@ -683,6 +683,15 @@ code {
   padding: 1rem;
 }
 
+.nested-section-wrap {
+  margin-top: 0.75rem;
+}
+
+.nested-section-wrap .panel-card {
+  border-style: dashed;
+  background-color: #ffffff;
+}
+
 .string-row {
   display: flex;
   align-items: flex-start;

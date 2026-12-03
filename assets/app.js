@@ -669,6 +669,22 @@
       statsEl.replaceChildren.apply(statsEl, statNodes);
     }
 
+    var actionsEl = getBindEl('hero-actions');
+    if (actionsEl && Array.isArray(hero.extraLinks)) {
+      Array.prototype.forEach.call(actionsEl.querySelectorAll('[data-extra-link="true"]'), function (oldLink) {
+        actionsEl.removeChild(oldLink);
+      });
+      hero.extraLinks.forEach(function (linkItem) {
+        if (!linkItem || !linkItem.label || !isSafeHttpUrl(linkItem.url)) return;
+        var a = createEl('a', 'btn-secondary', linkItem.label);
+        a.href = linkItem.url.trim();
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.setAttribute('data-extra-link', 'true');
+        actionsEl.appendChild(a);
+      });
+    }
+
     if (hero.dossier && typeof hero.dossier === 'object') {
       var d = hero.dossier;
       setBindText('dossier-crest', d.crest);
@@ -910,6 +926,124 @@
     }
 
     renderChipList('contact-languages', contact.languages, 'cert-pill');
+
+    var linksWrap = getBindEl('contact-links-wrap');
+    var linksEl = getBindEl('contact-links');
+    if (linksWrap && linksEl) {
+      var validLinks = Array.isArray(contact.links)
+        ? contact.links.filter(function (l) { return l && l.label && isSafeHttpUrl(l.url); })
+        : [];
+      if (!validLinks.length) {
+        linksEl.replaceChildren();
+        linksWrap.hidden = true;
+      } else {
+        var linkNodes = validLinks.map(function (l) {
+          var a = createEl('a', 'profile-pill-link', l.label);
+          a.href = l.url.trim();
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          return a;
+        });
+        linksEl.replaceChildren.apply(linksEl, linkNodes);
+        linksWrap.hidden = false;
+      }
+    }
+  }
+
+  function hydrateCustomSections(sections) {
+    var container = getBindEl('custom-sections');
+    if (!container) return;
+    if (!Array.isArray(sections) || !sections.length) {
+      container.replaceChildren();
+      return;
+    }
+
+    var built = sections.map(function (sec, sIdx) {
+      var shellCls = sIdx % 2 === 0 ? 'section-shell section-shell--tinted' : 'section-shell';
+      var sectionEl = createEl('section', shellCls);
+      if (sec.id && /^[A-Za-z0-9_-]{1,50}$/.test(sec.id)) {
+        sectionEl.id = sec.id;
+      }
+      var inner = createEl('div', 'container section-inner');
+
+      var headReveal = createEl('div', 'delay-0');
+      headReveal.setAttribute('data-reveal', '');
+      var headRow = createEl('div', 'section-head-row section-head-row--compact');
+      var titleGroup = createEl('div');
+      if (sec.kicker) titleGroup.appendChild(createEl('span', 'section-kicker section-kicker--editorial', sec.kicker));
+      titleGroup.appendChild(createEl('h2', 'section-heading section-heading--medium', sec.heading || 'Additional Highlights'));
+      headRow.appendChild(titleGroup);
+      if (sec.lead) headRow.appendChild(createEl('p', 'section-lead', sec.lead));
+      headReveal.appendChild(headRow);
+      inner.appendChild(headReveal);
+
+      var items = Array.isArray(sec.items) ? sec.items : [];
+      if (sec.layout === 'list') {
+        var listWrap = createEl('div', 'supervision-cards');
+        items.forEach(function (item, idx) {
+          var wrap = createEl('div', DELAY_CLASSES[idx % DELAY_CLASSES.length]);
+          wrap.setAttribute('data-reveal', '');
+          var card = createEl('div', 'supervision-card');
+          var iconBox = createEl('div', 'supervision-icon');
+          iconBox.setAttribute('aria-hidden', 'true');
+          iconBox.appendChild(createSvg(16, 16, 1.5, RESEARCH_ICONS.book));
+          var body = createEl('div', 'supervision-body');
+          var top = createEl('div', 'supervision-top');
+          top.appendChild(createEl('h3', 'supervision-title', item.title || ''));
+          if (item.badge) top.appendChild(createEl('span', 'status-pill', item.badge));
+          body.appendChild(top);
+          if (item.meta) body.appendChild(createEl('p', 'cv-item-meta', item.meta));
+          if (item.desc) body.appendChild(createEl('p', 'supervision-desc', item.desc));
+          if (isSafeHttpUrl(item.link)) {
+            var ext = createEl('a', 'custom-item-link', 'Open Link →');
+            ext.href = item.link.trim();
+            ext.target = '_blank';
+            ext.rel = 'noopener noreferrer';
+            body.appendChild(ext);
+          }
+          card.appendChild(iconBox);
+          card.appendChild(body);
+          wrap.appendChild(card);
+          listWrap.appendChild(wrap);
+        });
+        inner.appendChild(listWrap);
+      } else {
+        var grid = createEl('div', 'research-grid');
+        items.forEach(function (item, idx) {
+          var card = createEl('article', 'research-card');
+          card.setAttribute('data-reveal', '');
+          card.classList.add(DELAY_CLASSES[idx % DELAY_CLASSES.length]);
+          var meta = createEl('div', 'research-meta');
+          meta.appendChild(createEl('span', 'research-num', padTwo(idx + 1)));
+          var rule = createEl('span', 'research-rule');
+          rule.setAttribute('aria-hidden', 'true');
+          meta.appendChild(rule);
+          if (item.badge) {
+            meta.appendChild(createEl('span', 'status-pill', item.badge));
+          } else {
+            meta.appendChild(createSvg(16, 16, 1.5, RESEARCH_ICONS.book));
+          }
+          card.appendChild(meta);
+          card.appendChild(createEl('h3', 'research-title', item.title || ''));
+          if (item.meta) card.appendChild(createEl('p', 'cv-item-meta', item.meta));
+          if (item.desc) card.appendChild(createEl('p', 'research-desc', item.desc));
+          if (isSafeHttpUrl(item.link)) {
+            var ext = createEl('a', 'custom-item-link', 'Open Link →');
+            ext.href = item.link.trim();
+            ext.target = '_blank';
+            ext.rel = 'noopener noreferrer';
+            card.appendChild(ext);
+          }
+          grid.appendChild(card);
+        });
+        inner.appendChild(grid);
+      }
+
+      sectionEl.appendChild(inner);
+      return sectionEl;
+    });
+
+    container.replaceChildren.apply(container, built);
   }
 
   function applyPortfolioData(data) {
@@ -936,6 +1070,7 @@
     hydrateResearch(data.researchSection);
     hydrateProjects(data.projectsSection);
     hydrateSupervision(data.supervisionSection);
+    hydrateCustomSections(data.customSections);
     hydrateContact(data.contact);
 
     revealVisibleElements();
