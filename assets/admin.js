@@ -423,6 +423,10 @@
         if (!perms || (!perms.push && !perms.admin && !perms.maintain)) {
           throw new Error('Access denied: token must have Contents Read and Write permission on this repository.');
         }
+        if (repoInfo && repoInfo.owner && isValidSlug(repoInfo.owner.login) && isValidSlug(repoInfo.name)) {
+          state.owner = repoInfo.owner.login;
+          state.repo = repoInfo.name;
+        }
         return ghFetch(buildContentsEndpoint(true));
       })
       .then(function (res) {
