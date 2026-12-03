@@ -817,6 +817,7 @@ body.menu-open .site-header {
 @media (min-width: 640px) {
   .hero-actions {
     flex-direction: row;
+    flex-wrap: wrap;
     gap: 1rem;
   }
 }

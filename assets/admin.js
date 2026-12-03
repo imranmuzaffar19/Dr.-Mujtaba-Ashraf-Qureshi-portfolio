@@ -618,7 +618,7 @@
     var stack = el('div', 'item-stack');
 
     if (!cfg.items.length) {
-      stack.appendChild(el('p', 'panel-subtitle', 'No items yet. Click "' + cfg.addLabel + '" to add one.'));
+      stack.appendChild(el('p', 'panel-subtitle', 'No items yet.'));
     }
 
     cfg.items.forEach(function (item, idx) {
@@ -680,7 +680,7 @@
     var stack = el('div', 'item-stack');
 
     if (!cfg.items.length) {
-      stack.appendChild(el('p', 'panel-subtitle', 'No entries yet. Click "' + cfg.addLabel + '" to add one.'));
+      stack.appendChild(el('p', 'panel-subtitle', 'No entries yet.'));
     }
 
     cfg.items.forEach(function (val, idx) {
@@ -755,7 +755,7 @@
 
   function renderHeroTab(root) {
     var d = state.data;
-    var sitePanel = createPanel('Site Branding & Hero Banner', 'Top navigation brand, hero headline, and summary.');
+    var sitePanel = createPanel('Site & Hero', '');
     var siteGrid = el('div', 'form-grid');
     siteGrid.appendChild(createField({
       label: 'Browser Page Title',
@@ -798,9 +798,8 @@
     root.appendChild(sitePanel);
 
     root.appendChild(createObjectArraySection({
-      title: 'Hero Action Buttons (Custom Links)',
-      subtitle: 'Add extra external buttons beside View Research and Contact Me (e.g., Google Scholar, ORCID, CV link).',
-      addLabel: 'Add Hero Link',
+      title: 'Hero Links',
+      addLabel: 'Add Link',
       items: d.hero.extraLinks,
       createDefault: function () { return { label: 'Google Scholar', url: 'https://' }; },
       getTitle: function (l) { return l.label || 'Hero Link'; },
@@ -821,8 +820,7 @@
     }));
 
     root.appendChild(createObjectArraySection({
-      title: 'Hero Key Metrics',
-      subtitle: 'Statistics shown below the hero buttons.',
+      title: 'Hero Metrics',
       addLabel: 'Add Metric',
       items: d.hero.stats,
       createDefault: function () { return { value: '0', label: 'New Metric' }; },
@@ -842,7 +840,7 @@
     }));
 
     var dos = d.hero.dossier;
-    var dosPanel = createPanel('Academic Dossier Card', 'Profile card on the right side of the hero section.');
+    var dosPanel = createPanel('Dossier Card', '');
     var dosGrid = el('div', 'form-grid');
     dosGrid.appendChild(createField({ label: 'Monogram / Crest', value: dos.crest, maxLength: 6, onChange: function (v) { dos.crest = v; } }));
     dosGrid.appendChild(createField({ label: 'Role Pill', value: dos.rolePill, onChange: function (v) { dos.rolePill = v; } }));
@@ -856,8 +854,7 @@
     root.appendChild(dosPanel);
 
     root.appendChild(createObjectArraySection({
-      title: 'Dossier Highlight Rows',
-      subtitle: 'Key-value credentials displayed inside the dossier card.',
+      title: 'Dossier Rows',
       addLabel: 'Add Row',
       items: dos.facts,
       createDefault: function () { return { key: 'Credential', value: 'Details' }; },
@@ -879,7 +876,7 @@
 
   function renderAboutTab(root) {
     var ab = state.data.about;
-    var bioPanel = createPanel('About Section Details', 'Section headings, campus location, and languages summary.');
+    var bioPanel = createPanel('About Details', '');
     var bioGrid = el('div', 'form-grid');
     bioGrid.appendChild(createField({ label: 'Kicker', value: ab.kicker, onChange: function (v) { ab.kicker = v; } }));
     bioGrid.appendChild(createField({ label: 'Heading', value: ab.heading, onChange: function (v) { ab.heading = v; } }));
@@ -890,7 +887,6 @@
 
     root.appendChild(createStringListSection({
       title: 'Biography Paragraphs',
-      subtitle: 'Each entry renders as a paragraph in the Academic Profile section.',
       addLabel: 'Add Paragraph',
       placeholder: 'Write biography paragraph...',
       items: ab.paragraphs,
@@ -929,13 +925,12 @@
       });
     }
 
-    root.appendChild(makeCvEditor('Education', 'Degrees and academic qualifications.', 'Add Education', ab.education));
-    root.appendChild(makeCvEditor('Career & Appointments', 'Academic and teaching appointments.', 'Add Appointment', ab.career));
+    root.appendChild(makeCvEditor('Education', '', 'Add Education', ab.education));
+    root.appendChild(makeCvEditor('Career & Appointments', '', 'Add Appointment', ab.career));
 
     root.appendChild(createObjectArraySection({
-      title: 'Academic Administration & Service',
-      subtitle: 'Institutional committees, academic planning, and administrative roles.',
-      addLabel: 'Add Service Role',
+      title: 'Academic Administration',
+      addLabel: 'Add Role',
       items: ab.administration,
       createDefault: function () { return { title: 'New Service Role', desc: '' }; },
       getTitle: function (s) { return s.title || 'Service Role'; },
@@ -954,8 +949,7 @@
     }));
 
     root.appendChild(createStringListSection({
-      title: 'Teaching Areas & Technical Skills',
-      subtitle: 'Displayed as skill chips below Academic Administration.',
+      title: 'Teaching & Technical Skills',
       addLabel: 'Add Skill',
       placeholder: 'e.g., Explainable AI',
       items: ab.skills,
@@ -965,7 +959,7 @@
 
   function renderPublicationsTab(root) {
     var sec = state.data.publicationsSection;
-    var headPanel = createPanel('Publications Section Header', 'Headings shown above the search and filter bar.');
+    var headPanel = createPanel('Section Header', '');
     var headGrid = el('div', 'form-grid');
     headGrid.appendChild(createField({ label: 'Kicker', value: sec.kicker, onChange: function (v) { sec.kicker = v; } }));
     headGrid.appendChild(createField({ label: 'Heading', value: sec.heading, onChange: function (v) { sec.heading = v; } }));
@@ -992,14 +986,12 @@
       }
     });
     barRow.appendChild(searchBox);
-    barRow.appendChild(el('span', 'field-hint', 'Tip: New items appear at the top (Featured order).'));
     filterBar.appendChild(barRow);
     root.appendChild(filterBar);
 
     var q = state.pubFilter.trim().toLowerCase();
     root.appendChild(createObjectArraySection({
-      title: 'Publications & Authored Books (' + state.data.publications.length + ')',
-      subtitle: 'Add new papers or books, edit metadata, reorder featured works, or attach external links.',
+      title: 'Publications & Books (' + state.data.publications.length + ')',
       addLabel: 'Add Publication / Book',
       items: state.data.publications,
       filterFn: q ? function (p) {
@@ -1122,7 +1114,7 @@
 
   function renderResearchTab(root) {
     var sec = state.data.researchSection;
-    var headPanel = createPanel('Research Section Header', 'Section titles above the research cards.');
+    var headPanel = createPanel('Section Header', '');
     var headGrid = el('div', 'form-grid');
     headGrid.appendChild(createField({ label: 'Kicker', value: sec.kicker, onChange: function (v) { sec.kicker = v; } }));
     headGrid.appendChild(createField({ label: 'Heading', value: sec.heading, onChange: function (v) { sec.heading = v; } }));
@@ -1131,9 +1123,8 @@
     root.appendChild(headPanel);
 
     root.appendChild(createObjectArraySection({
-      title: 'Research Focus Areas',
-      subtitle: 'Cards shown in the Expertise / Research Focus grid.',
-      addLabel: 'Add Research Area',
+      title: 'Research Areas',
+      addLabel: 'Add Area',
       items: sec.items,
       createDefault: function () {
         return { icon: 'brain', title: 'New Research Area', desc: '', keywords: '' };
@@ -1176,7 +1167,7 @@
 
   function renderProjectsTab(root) {
     var sec = state.data.projectsSection;
-    var headPanel = createPanel('Funded Projects Summary', 'Heading, total grant display, and table footnote.');
+    var headPanel = createPanel('Section Header & Summary', '');
     var headGrid = el('div', 'form-grid');
     headGrid.appendChild(createField({ label: 'Kicker', value: sec.kicker, onChange: function (v) { sec.kicker = v; } }));
     headGrid.appendChild(createField({ label: 'Heading', value: sec.heading, onChange: function (v) { sec.heading = v; } }));
@@ -1187,8 +1178,7 @@
     root.appendChild(headPanel);
 
     root.appendChild(createObjectArraySection({
-      title: 'Grant & Consultancy Projects',
-      subtitle: 'Rows displayed inside the Funded Projects table.',
+      title: 'Funded Projects',
       addLabel: 'Add Project',
       items: sec.items,
       createDefault: function () {
@@ -1259,7 +1249,7 @@
 
   function renderSupervisionTab(root) {
     var sup = state.data.supervisionSection;
-    var headPanel = createPanel('Supervision & Milestone Headings', 'Headings for student projects, milestones, conferences, and certifications.');
+    var headPanel = createPanel('Section Headings', '');
     var headGrid = el('div', 'form-grid');
     headGrid.appendChild(createField({ label: 'Guided Projects Heading', value: sup.guidedHeading, onChange: function (v) { sup.guidedHeading = v; } }));
     headGrid.appendChild(createField({ label: 'Milestones Heading', value: sup.milestonesHeading, onChange: function (v) { sup.milestonesHeading = v; } }));
@@ -1272,8 +1262,7 @@
 
     root.appendChild(createObjectArraySection({
       title: 'Student Projects Guided',
-      subtitle: 'Mentored student AI/ML and computing themes.',
-      addLabel: 'Add Guided Project',
+      addLabel: 'Add Project',
       items: sup.guided,
       createDefault: function () { return { title: 'New Student Project Area', pill: 'AI / ML', pillVariant: 'default', desc: '' }; },
       getTitle: function (g) { return g.title || 'Untitled'; },
@@ -1309,8 +1298,7 @@
     }));
 
     root.appendChild(createObjectArraySection({
-      title: 'Academic Milestones Timeline',
-      subtitle: 'Chronological appointments, degrees, and publication highlights.',
+      title: 'Academic Milestones',
       addLabel: 'Add Milestone',
       items: sup.milestones,
       createDefault: function () { return { year: String(new Date().getFullYear()), title: 'New Milestone', desc: '' }; },
@@ -1338,16 +1326,14 @@
 
     root.appendChild(createStringListSection({
       title: 'Conference Presentations',
-      subtitle: 'Bullet list displayed under Academic Milestones.',
-      addLabel: 'Add Conference Presentation',
+      addLabel: 'Add Presentation',
       placeholder: 'Paper Title — Venue, Year',
       items: sup.conferences,
       multiline: true
     }));
 
     root.appendChild(createStringListSection({
-      title: 'Certifications & Professional Development',
-      subtitle: 'Displayed as certification chips.',
+      title: 'Certifications',
       addLabel: 'Add Certification',
       placeholder: 'e.g., Deep Learning Specialization – Coursera',
       items: sup.certifications,
@@ -1358,7 +1344,7 @@
   function renderContactTab(root) {
     var ct = state.data.contact;
     var meta = state.data.meta;
-    var panel = createPanel('Contact & Footer Details', 'Displayed in the footer contact section across the portfolio.');
+    var panel = createPanel('Contact & Footer', '');
     var grid = el('div', 'form-grid');
     grid.appendChild(createField({ label: 'Name', value: ct.name, onChange: function (v) { ct.name = v; } }));
     grid.appendChild(createField({ label: 'Role / Designation', value: ct.role, onChange: function (v) { ct.role = v; } }));
@@ -1372,8 +1358,7 @@
 
     root.appendChild(createStringListSection({
       title: 'Address Lines',
-      subtitle: 'Each entry renders on a new line in the Contact address block.',
-      addLabel: 'Add Address Line',
+      addLabel: 'Add Line',
       placeholder: 'Department / University / City',
       items: ct.addressLines,
       multiline: false
@@ -1381,7 +1366,6 @@
 
     root.appendChild(createStringListSection({
       title: 'Languages',
-      subtitle: 'Displayed as language pills in the footer.',
       addLabel: 'Add Language',
       placeholder: 'e.g., Arabic',
       items: ct.languages,
@@ -1389,9 +1373,8 @@
     }));
 
     root.appendChild(createObjectArraySection({
-      title: 'Academic Profiles & Contact Links',
-      subtitle: 'Add links like Google Scholar, ORCID, LinkedIn, ResearchGate, or Scopus to the Contact section.',
-      addLabel: 'Add Profile Link',
+      title: 'Academic Profiles',
+      addLabel: 'Add Profile',
       items: ct.links,
       createDefault: function () { return { label: 'Google Scholar', url: 'https://' }; },
       getTitle: function (l) { return l.label || 'Profile Link'; },
@@ -1415,9 +1398,8 @@
   function renderCustomSectionsTab(root) {
     var sections = state.data.customSections;
     root.appendChild(createObjectArraySection({
-      title: 'Custom Portfolio Sections (' + sections.length + ')',
-      subtitle: 'Create entirely new sections (e.g., Awards & Honors, Patents, Invited Talks, Workshops, Editorial Roles) with unlimited items.',
-      addLabel: 'Add New Section',
+      title: 'Custom Sections (' + sections.length + ')',
+      addLabel: 'Add Section',
       items: sections,
       createDefault: function () {
         return {
@@ -1473,8 +1455,7 @@
 
         var nestedWrap = el('div', 'form-grid--full nested-section-wrap');
         nestedWrap.appendChild(createObjectArraySection({
-          title: 'Items in "' + (sec.heading || 'this section') + '"',
-          subtitle: 'Add entries to display inside this custom section.',
+          title: 'Items (' + (sec.items ? sec.items.length : 0) + ')',
           addLabel: 'Add Item',
           items: sec.items,
           createDefault: function () {
@@ -1530,14 +1511,14 @@
   }
 
   function renderBackupTab(root) {
-    var expPanel = createPanel('Export Backup JSON', 'Download a snapshot of your current portfolio data before or after publishing.');
-    var dlBtn = el('button', 'btn btn--primary', 'Download portfolio-data.json');
+    var expPanel = createPanel('Export Backup', '');
+    var dlBtn = el('button', 'btn btn--primary', 'Download JSON');
     dlBtn.type = 'button';
     dlBtn.addEventListener('click', downloadJsonFile);
     expPanel.appendChild(dlBtn);
     root.appendChild(expPanel);
 
-    var impPanel = createPanel('Import JSON Backup', 'Restore from a previously exported portfolio-data.json file (validates schema before applying).');
+    var impPanel = createPanel('Import Backup', '');
     var fileGroup = el('div', 'field-group');
     var fileInput = el('input', 'field-input');
     fileInput.type = 'file';
@@ -1638,9 +1619,9 @@
         dom.loginPassword.value = '';
         enterDashboard(loaded.data);
         if (loaded.fromSeed) {
-          setStatus('info', 'Loaded initial template. Click Save & Publish Live to publish to Firestore.');
+          setStatus('info', 'Loaded initial data. Click Save & Publish Live to save.');
         } else {
-          setStatus('info', 'Loaded live portfolio data from Cloud Firestore.');
+          setStatus('info', 'Loaded live portfolio.');
         }
       })
       .catch(function (err) {
@@ -1753,7 +1734,7 @@
       .then(function () {
         state.initialSnapshot = serializeData(state.data);
         updateDirtyState();
-        setStatus('success', 'Published live to Cloud Firestore! Visitors see your updates immediately.');
+        setStatus('success', 'Published live.');
       })
       .catch(function (err) {
         setStatus('error', err && err.message ? err.message : 'Failed to publish updates to Firestore.');
