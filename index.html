@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
     />
     <title>Dr. Mujtaba Ashraf Qureshi | Academic Portfolio</title>
     <meta
@@ -39,8 +39,8 @@
       <header class="site-header">
         <div class="container header-inner">
           <a href="#home" class="brand-link">
-            <span class="brand-name">Dr. Mujtaba A. Qureshi</span>
-            <span class="brand-sub">IUST Kashmir</span>
+            <span class="brand-name" data-bind="brand-name">Dr. Mujtaba A. Qureshi</span>
+            <span class="brand-sub" data-bind="brand-sub">IUST Kashmir</span>
           </a>
 
           <nav class="desktop-nav" aria-label="Primary">
@@ -104,19 +104,19 @@
                 <div data-reveal class="delay-0">
                   <div class="hero-badge">
                     <span class="hero-badge-dot" aria-hidden="true"></span>
-                    Academic Portfolio · UGC-NET (96.48%ile)
+                    <span data-bind="hero-badge">Academic Portfolio · UGC-NET (96.48%ile)</span>
                   </div>
                 </div>
 
                 <div data-reveal class="delay-100">
                   <h1 class="hero-title">
-                    Biomedical Data Science <br />
-                    <span class="hero-title-gradient">&amp; Intelligent Systems</span>
+                    <span data-bind="hero-title-1">Biomedical Data Science</span> <br />
+                    <span class="hero-title-gradient" data-bind="hero-title-highlight">&amp; Intelligent Systems</span>
                   </h1>
                 </div>
 
                 <div data-reveal class="delay-200">
-                  <p class="hero-subtitle">
+                  <p class="hero-subtitle" data-bind="hero-subtitle">
                     Assistant Professor, Computer Science (Level 10), IUST Kashmir. Ph.D. in
                     Information Technology (Data Science). Research spanning
                     <strong>Biomedical Data Mining</strong>,
@@ -167,7 +167,7 @@
                 </div>
 
                 <div data-reveal class="delay-400">
-                  <div class="hero-stats">
+                  <div class="hero-stats" data-bind="hero-stats">
                     <div class="stat-item">
                       <span class="stat-val">15</span>
                       <span class="stat-label">Research Papers</span>
@@ -193,15 +193,15 @@
                   <div class="dossier-wrap">
                     <div class="dossier-card">
                       <div class="dossier-top">
-                        <span class="dossier-crest" aria-hidden="true">MAQ</span>
-                        <span class="dossier-role-pill">Level 10 Faculty</span>
+                        <span class="dossier-crest" aria-hidden="true" data-bind="dossier-crest">MAQ</span>
+                        <span class="dossier-role-pill" data-bind="dossier-role-pill">Level 10 Faculty</span>
                       </div>
-                      <h2 class="dossier-name">Dr. Mujtaba Ashraf Qureshi</h2>
-                      <p class="dossier-affiliation">
+                      <h2 class="dossier-name" data-bind="dossier-name">Dr. Mujtaba Ashraf Qureshi</h2>
+                      <p class="dossier-affiliation" data-bind="dossier-affiliation">
                         Assistant Professor · Dept. of Computer Science, IUST
                       </p>
 
-                      <dl class="dossier-list">
+                      <dl class="dossier-list" data-bind="dossier-list">
                         <div class="dossier-row">
                           <dt class="dossier-key">Doctorate</dt>
                           <dd class="dossier-val">Ph.D. IT (Data Science), 2021</dd>
@@ -221,8 +221,8 @@
                       </dl>
 
                       <div class="dossier-thesis">
-                        <p class="dossier-thesis-label">Doctoral Thesis</p>
-                        <p class="dossier-thesis-title">
+                        <p class="dossier-thesis-label" data-bind="dossier-thesis-label">Doctoral Thesis</p>
+                        <p class="dossier-thesis-title" data-bind="dossier-thesis-title">
                           Biomedical (Cardiac) Data Mining Approach: Extraction of Significant
                           Patterns for Predicting Heart Diseases from Biomedical Warehouses.
                         </p>
@@ -230,8 +230,8 @@
                     </div>
 
                     <div class="floating-badge">
-                      <p class="floating-badge-title tabular-nums">Ph.D. · 2021</p>
-                      <p class="floating-badge-sub">
+                      <p class="floating-badge-title tabular-nums" data-bind="floating-title">Ph.D. · 2021</p>
+                      <p class="floating-badge-sub" data-bind="floating-sub">
                         Biomedical Data Mining &amp; Predictive AI
                       </p>
                     </div>
@@ -264,26 +264,28 @@
             <div class="about-grid">
               <div class="about-left">
                 <div data-reveal class="delay-0">
-                  <span class="section-kicker">About</span>
-                  <h2 class="section-heading">Academic Profile</h2>
+                  <span class="section-kicker" data-bind="about-kicker">About</span>
+                  <h2 class="section-heading" data-bind="about-heading">Academic Profile</h2>
 
-                  <p class="body-copy">
-                    I am an Assistant Professor in Computer Science and Information Technology
-                    with university-level teaching experience across public and private
-                    higher-education institutions, currently serving at the Islamic University of
-                    Science and Technology (IUST), Pulwama, Jammu &amp; Kashmir. I hold a Ph.D. in
-                    Information Technology (Data Science) from Mewar University and an M.Sc. in
-                    Information Technology with distinction, and qualified UGC-NET (Ph.D.-only
-                    category, 96.48 percentile).
-                  </p>
+                  <div data-bind="about-paragraphs">
+                    <p class="body-copy">
+                      I am an Assistant Professor in Computer Science and Information Technology
+                      with university-level teaching experience across public and private
+                      higher-education institutions, currently serving at the Islamic University of
+                      Science and Technology (IUST), Pulwama, Jammu &amp; Kashmir. I hold a Ph.D. in
+                      Information Technology (Data Science) from Mewar University and an M.Sc. in
+                      Information Technology with distinction, and qualified UGC-NET (Ph.D.-only
+                      category, 96.48 percentile).
+                    </p>
 
-                  <p class="body-copy body-copy--spaced">
-                    My research spans biomedical and cardiac data mining, machine learning,
-                    deep learning, explainable AI, and predictive analytics. I am experienced in
-                    teaching core computing courses, authoring textbooks, guiding student
-                    projects, developing curriculum content, and contributing to examination and
-                    IQAC activities.
-                  </p>
+                    <p class="body-copy body-copy--spaced">
+                      My research spans biomedical and cardiac data mining, machine learning,
+                      deep learning, explainable AI, and predictive analytics. I am experienced in
+                      teaching core computing courses, authoring textbooks, guiding student
+                      projects, developing curriculum content, and contributing to examination and
+                      IQAC activities.
+                    </p>
+                  </div>
 
                   <div class="meta-line">
                     <svg
@@ -303,7 +305,7 @@
                       ></path>
                       <circle cx="12" cy="10" r="3"></circle>
                     </svg>
-                    <span>IUST, Pulwama, Jammu &amp; Kashmir, India</span>
+                    <span data-bind="about-location">IUST, Pulwama, Jammu &amp; Kashmir, India</span>
                   </div>
 
                   <div class="meta-line">
@@ -323,7 +325,7 @@
                       <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
                       <path d="M2 12h20"></path>
                     </svg>
-                    <span>Languages: English · Urdu · Hindi · Kashmiri</span>
+                    <span data-bind="about-languages">Languages: English · Urdu · Hindi · Kashmiri</span>
                   </div>
 
                   <div class="about-actions">
@@ -357,7 +359,7 @@
                     Education
                   </h3>
 
-                  <ul class="cv-list">
+                  <ul class="cv-list" data-bind="education-list">
                     <li>
                       <p class="cv-item-title">
                         Ph.D. in Information Technology (Data Science)
@@ -414,7 +416,7 @@
                     Career
                   </h3>
 
-                  <ul class="cv-list">
+                  <ul class="cv-list" data-bind="career-list">
                     <li>
                       <p class="cv-item-title">Assistant Professor, Computer Science (Level 10)</p>
                       <p class="cv-item-meta">
@@ -481,7 +483,7 @@
                     Academic Administration &amp; Institutional Service
                   </h3>
 
-                  <div class="service-grid">
+                  <div class="service-grid" data-bind="admin-grid">
                     <div class="service-item">
                       <p class="service-title">Member, Internal Quality Assurance Cell (IQAC)</p>
                       <p class="service-desc">Institutional quality review &amp; standards</p>
@@ -530,7 +532,7 @@
                     Teaching Areas &amp; Technical Skills
                   </h3>
 
-                  <div class="tags-wrap">
+                  <div class="tags-wrap" data-bind="skills-list">
                     <span class="skill-chip">DBMS &amp; RDBMS</span>
                     <span class="skill-chip">Operating Systems</span>
                     <span class="skill-chip">Data Structures</span>
@@ -557,10 +559,10 @@
             <div data-reveal class="delay-0">
               <div class="section-head-row">
                 <div>
-                  <span class="section-kicker section-kicker--editorial">Scholarly work</span>
-                  <h2 class="section-heading section-heading--medium">Publications &amp; Books</h2>
+                  <span class="section-kicker section-kicker--editorial" data-bind="pub-kicker">Scholarly work</span>
+                  <h2 class="section-heading section-heading--medium" data-bind="pub-heading">Publications &amp; Books</h2>
                 </div>
-                <p class="section-lead">
+                <p class="section-lead" data-bind="pub-lead">
                   Peer-reviewed journal articles, international conference contributions, and
                   authored textbooks across biomedical data mining, healthcare AI, and computing
                 </p>
@@ -708,17 +710,17 @@
             <div data-reveal class="delay-0">
               <div class="section-head-row section-head-row--compact">
                 <div>
-                  <span class="section-kicker section-kicker--editorial">Expertise</span>
-                  <h2 class="section-heading section-heading--medium">Research Focus</h2>
+                  <span class="section-kicker section-kicker--editorial" data-bind="research-kicker">Expertise</span>
+                  <h2 class="section-heading section-heading--medium" data-bind="research-heading">Research Focus</h2>
                 </div>
-                <p class="section-lead">
+                <p class="section-lead" data-bind="research-lead">
                   Applying biomedical data mining, machine learning, and explainable AI to
                   healthcare diagnostics, sustainable systems, and predictive analytics
                 </p>
               </div>
             </div>
 
-            <div class="research-grid">
+            <div class="research-grid" data-bind="research-grid">
                 <article class="research-card" data-reveal>
                   <div class="research-meta">
                     <span class="research-num">01</span>
@@ -930,12 +932,12 @@
             <div data-reveal class="delay-0">
               <div class="section-head-row section-head-row--projects">
                 <div>
-                  <span class="section-kicker section-kicker--editorial">Funding &amp; grants</span>
-                  <h2 class="section-heading section-heading--medium">Funded Projects</h2>
+                  <span class="section-kicker section-kicker--editorial" data-bind="projects-kicker">Funding &amp; grants</span>
+                  <h2 class="section-heading section-heading--medium" data-bind="projects-heading">Funded Projects</h2>
                 </div>
                 <div class="projects-total-wrap">
-                  <div class="projects-total-num tabular-nums">₹14.80 L</div>
-                  <p class="projects-total-sub">
+                  <div class="projects-total-num tabular-nums" data-bind="projects-total-num">₹14.80 L</div>
+                  <p class="projects-total-sub" data-bind="projects-total-sub">
                     in consultancy project funding across two completed Skill India &amp; NSDC
                     skill-development initiatives
                   </p>
@@ -952,59 +954,61 @@
                   <div class="col-span-3 text-right">Grant</div>
                 </div>
 
-                <div class="project-row" data-reveal>
-                  <div class="project-idx">01</div>
-                  <div class="project-col-main">
-                    <h3 class="project-title">
-                      Counter Sales Executive – Skill Development Training Project
-                    </h3>
-                    <p class="project-desc">
-                      Consultancy skill-development training project executed in association with
-                      Skill India and the National Skill Development Corporation (NSDC).
-                    </p>
+                <div data-bind="projects-rows">
+                  <div class="project-row" data-reveal>
+                    <div class="project-idx">01</div>
+                    <div class="project-col-main">
+                      <h3 class="project-title">
+                        Counter Sales Executive – Skill Development Training Project
+                      </h3>
+                      <p class="project-desc">
+                        Consultancy skill-development training project executed in association with
+                        Skill India and the National Skill Development Corporation (NSDC).
+                      </p>
+                    </div>
+                    <div class="project-col-agency">
+                      <p class="project-agency">
+                        Ascensive Educare – VTP (Skill India &amp; NSDC)
+                      </p>
+                      <p class="project-role">Co-PI · Consultancy · Completed</p>
+                    </div>
+                    <div class="project-col-grant">
+                      <span class="grant-amount tabular-nums">₹7.40</span>
+                      <span class="grant-unit">Lacs</span>
+                      <div class="grant-bar-track" aria-hidden="true">
+                        <div class="grant-bar-fill grant-bar-fill--primary"></div>
+                      </div>
+                    </div>
                   </div>
-                  <div class="project-col-agency">
-                    <p class="project-agency">
-                      Ascensive Educare – VTP (Skill India &amp; NSDC)
-                    </p>
-                    <p class="project-role">Co-PI · Consultancy · Completed</p>
-                  </div>
-                  <div class="project-col-grant">
-                    <span class="grant-amount tabular-nums">₹7.40</span>
-                    <span class="grant-unit">Lacs</span>
-                    <div class="grant-bar-track" aria-hidden="true">
-                      <div class="grant-bar-fill grant-bar-fill--primary"></div>
+
+                  <div class="project-row" data-reveal>
+                    <div class="project-idx">02</div>
+                    <div class="project-col-main">
+                      <h3 class="project-title">
+                        Food and Beverage Associate – Skill Development Training Project
+                      </h3>
+                      <p class="project-desc">
+                        Consultancy training project delivered in partnership with Ascensive Educare,
+                        a training partner of NSDC and Skill India.
+                      </p>
+                    </div>
+                    <div class="project-col-agency">
+                      <p class="project-agency">
+                        Ascensive Educare (NSDC &amp; Skill India)
+                      </p>
+                      <p class="project-role">Co-PI · Consultancy · Completed</p>
+                    </div>
+                    <div class="project-col-grant">
+                      <span class="grant-amount tabular-nums">₹7.40</span>
+                      <span class="grant-unit">Lacs</span>
+                      <div class="grant-bar-track" aria-hidden="true">
+                        <div class="grant-bar-fill grant-bar-fill--secondary"></div>
+                      </div>
                     </div>
                   </div>
                 </div>
 
-                <div class="project-row" data-reveal>
-                  <div class="project-idx">02</div>
-                  <div class="project-col-main">
-                    <h3 class="project-title">
-                      Food and Beverage Associate – Skill Development Training Project
-                    </h3>
-                    <p class="project-desc">
-                      Consultancy training project delivered in partnership with Ascensive Educare,
-                      a training partner of NSDC and Skill India.
-                    </p>
-                  </div>
-                  <div class="project-col-agency">
-                    <p class="project-agency">
-                      Ascensive Educare (NSDC &amp; Skill India)
-                    </p>
-                    <p class="project-role">Co-PI · Consultancy · Completed</p>
-                  </div>
-                  <div class="project-col-grant">
-                    <span class="grant-amount tabular-nums">₹7.40</span>
-                    <span class="grant-unit">Lacs</span>
-                    <div class="grant-bar-track" aria-hidden="true">
-                      <div class="grant-bar-fill grant-bar-fill--secondary"></div>
-                    </div>
-                  </div>
-                </div>
-
-                <p class="projects-footnote">
+                <p class="projects-footnote" data-bind="projects-footnote">
                   Records: Source Academic CV · Consultancy Projects (NSDC &amp; Skill India)
                 </p>
               </div>
@@ -1019,14 +1023,14 @@
               <div class="supervision-col-left">
                 <div data-reveal class="delay-0">
                   <div>
-                    <h2 class="sub-heading">Student Projects Guided</h2>
-                    <p class="sub-lead">
+                    <h2 class="sub-heading" data-bind="guided-heading">Student Projects Guided</h2>
+                    <p class="sub-lead" data-bind="guided-lead">
                       Selected student research, AI, and applied computing projects mentored
                     </p>
                   </div>
                 </div>
 
-                <div class="supervision-cards">
+                <div class="supervision-cards" data-bind="guided-list">
                   <div data-reveal class="delay-0">
                     <div class="supervision-card">
                       <div class="supervision-icon" aria-hidden="true">
@@ -1164,12 +1168,12 @@
               <div class="supervision-col-right">
                 <div data-reveal class="delay-0">
                   <div>
-                    <h2 class="sub-heading">Academic Milestones</h2>
-                    <p class="sub-lead">Appointments, presentations &amp; certifications</p>
+                    <h2 class="sub-heading" data-bind="milestones-heading">Academic Milestones</h2>
+                    <p class="sub-lead" data-bind="milestones-lead">Appointments, presentations &amp; certifications</p>
                   </div>
                 </div>
 
-                <div class="timeline">
+                <div class="timeline" data-bind="milestones-list">
                   <div data-reveal class="delay-0">
                     <div class="timeline-item">
                       <div class="timeline-dot" aria-hidden="true"></div>
@@ -1221,8 +1225,8 @@
                 </div>
 
                 <div class="conferences-block">
-                  <h3 class="minor-heading">Conference Presentations</h3>
-                  <ul class="bullet-list">
+                  <h3 class="minor-heading" data-bind="conferences-heading">Conference Presentations</h3>
+                  <ul class="bullet-list" data-bind="conferences-list">
                     <li class="bullet-item">
                       <span class="bullet-dot" aria-hidden="true"></span>
                       <span>
@@ -1255,8 +1259,8 @@
                 </div>
 
                 <div class="certifications-block">
-                  <h3 class="minor-heading">Certifications &amp; Professional Development</h3>
-                  <div class="tags-wrap">
+                  <h3 class="minor-heading" data-bind="certifications-heading">Certifications &amp; Professional Development</h3>
+                  <div class="tags-wrap" data-bind="certifications-list">
                     <span class="cert-pill">Data Science using Python – IBM</span>
                     <span class="cert-pill">Machine Learning – IIT Guwahati &amp; IIT Kanpur</span>
                     <span class="cert-pill">
@@ -1279,9 +1283,9 @@
           <div data-reveal class="delay-0">
             <div class="footer-grid">
               <div class="footer-col-bio">
-                <h2 class="footer-name">Dr. Mujtaba Ashraf Qureshi</h2>
-                <p class="footer-role">Assistant Professor · Computer Science (Level 10)</p>
-                <p class="footer-summary">
+                <h2 class="footer-name" data-bind="contact-name">Dr. Mujtaba Ashraf Qureshi</h2>
+                <p class="footer-role" data-bind="contact-role">Assistant Professor · Computer Science (Level 10)</p>
+                <p class="footer-summary" data-bind="contact-summary">
                   Advancing biomedical data mining, machine learning, and explainable AI through
                   university teaching, peer-reviewed publications, textbooks, and student mentoring.
                 </p>
@@ -1309,7 +1313,7 @@
                         <circle cx="12" cy="10" r="3"></circle>
                       </svg>
                     </span>
-                    <p class="contact-link">
+                    <p class="contact-link" data-bind="contact-address">
                       Department of Computer Science<br />
                       Islamic University of Science &amp; Technology (IUST)<br />
                       Pulwama, Jammu &amp; Kashmir, India
@@ -1334,7 +1338,7 @@
                       </svg>
                     </span>
                     <div class="contact-email-row">
-                      <a href="mailto:mujtaba170@gmail.com" class="contact-link">
+                      <a href="mailto:mujtaba170@gmail.com" class="contact-link" data-bind="contact-email">
                         mujtaba170@gmail.com
                       </a>
                       <button
@@ -1366,13 +1370,13 @@
                         ></path>
                       </svg>
                     </span>
-                    <a href="tel:+919906723604" class="contact-link">+91 9906723604</a>
+                    <a href="tel:+919906723604" class="contact-link" data-bind="contact-phone">+91 9906723604</a>
                   </li>
                 </ul>
 
                 <div class="languages-block">
                   <h3 class="footer-kicker">Languages</h3>
-                  <div class="languages-pills">
+                  <div class="languages-pills" data-bind="contact-languages">
                     <span class="cert-pill">English</span>
                     <span class="cert-pill">Urdu</span>
                     <span class="cert-pill">Hindi</span>
@@ -1389,14 +1393,15 @@
                   <li><a href="#research" class="explore-link">Research Focus</a></li>
                   <li><a href="#projects" class="explore-link">Funded Projects</a></li>
                   <li><a href="#supervision" class="explore-link">Projects Guided</a></li>
+                  <li><a href="admin.html" class="explore-link">Portfolio Admin</a></li>
                 </ul>
               </div>
             </div>
           </div>
 
           <div class="footer-bottom">
-            <p class="footer-copy">© 2026 Dr. Mujtaba Ashraf Qureshi. All rights reserved.</p>
-            <p class="footer-inst">
+            <p class="footer-copy" data-bind="footer-copy">© 2026 Dr. Mujtaba Ashraf Qureshi. All rights reserved.</p>
+            <p class="footer-inst" data-bind="footer-inst">
               Islamic University of Science &amp; Technology, Pulwama, J&amp;K
             </p>
             <a href="#home" class="back-to-top">

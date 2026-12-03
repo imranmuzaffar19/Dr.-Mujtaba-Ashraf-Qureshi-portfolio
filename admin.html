@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; form-action 'self';"
+    />
+    <title>Portfolio Admin | Dr. Mujtaba Ashraf Qureshi</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#1e3a5f" />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="stylesheet" href="assets/admin.css" />
+  </head>
+  <body>
+    <div class="admin-root">
+      <!-- Authentication Screen -->
+      <section id="auth-view" class="auth-shell" aria-labelledby="auth-heading">
+        <header class="auth-topbar">
+          <a href="index.html" class="back-portfolio-link">← Back to Portfolio</a>
+        </header>
+
+        <main class="auth-main">
+          <div class="auth-card">
+            <div class="auth-header">
+              <span class="crest-badge" aria-hidden="true">MAQ</span>
+              <div>
+                <p class="eyebrow">Academic Portfolio CMS</p>
+                <h1 id="auth-heading" class="auth-title">Portfolio Admin Access</h1>
+              </div>
+            </div>
+
+            <p class="auth-desc">
+              Sign in with a GitHub Fine-Grained Personal Access Token to edit profile details,
+              publications, projects, milestones, and publish updates directly to GitHub Pages.
+            </p>
+
+            <div id="auth-error" class="banner banner--error" role="alert" hidden></div>
+
+            <form id="login-form" class="auth-form">
+              <div class="field-group">
+                <label class="field-label" for="login-username">GitHub Username</label>
+                <input
+                  id="login-username"
+                  name="username"
+                  type="text"
+                  class="field-input"
+                  value="aazimameen1-dotcom"
+                  autocomplete="username"
+                  required
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="login-token">
+                  GitHub Personal Access Token
+                </label>
+                <input
+                  id="login-token"
+                  name="password"
+                  type="password"
+                  class="field-input"
+                  placeholder="github_pat_..."
+                  autocomplete="current-password"
+                  required
+                />
+                <p class="field-hint">
+                  Held strictly in active browser memory (never saved to browser storage or source code).
+                  Use your browser password manager if you want autofill.
+                </p>
+              </div>
+
+              <details class="repo-details">
+                <summary class="repo-summary">Repository settings</summary>
+                <div class="repo-grid">
+                  <div class="field-group">
+                    <label class="field-label" for="repo-owner">Owner</label>
+                    <input
+                      id="repo-owner"
+                      type="text"
+                      class="field-input"
+                      value="aazimameen1-dotcom"
+                      required
+                    />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="repo-name">Repository</label>
+                    <input
+                      id="repo-name"
+                      type="text"
+                      class="field-input"
+                      value="Dr.-Mujtaba-Ashraf-Qureshi-portfolio"
+                      required
+                    />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="repo-branch">Branch</label>
+                    <input
+                      id="repo-branch"
+                      type="text"
+                      class="field-input"
+                      value="main"
+                      required
+                    />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-label" for="repo-path">Data File</label>
+                    <input
+                      id="repo-path"
+                      type="text"
+                      class="field-input"
+                      value="assets/portfolio-data.json"
+                      required
+                    />
+                  </div>
+                </div>
+              </details>
+
+              <div class="auth-actions">
+                <button id="login-submit" type="submit" class="btn btn--primary btn--full">
+                  Sign In &amp; Load Portfolio
+                </button>
+                <button id="offline-btn" type="button" class="btn btn--outline btn--full">
+                  Open Local / Offline JSON Editor
+                </button>
+              </div>
+            </form>
+
+            <details class="setup-guide">
+              <summary class="setup-summary">How to create a GitHub token (one-time setup)</summary>
+              <ol class="setup-steps">
+                <li>
+                  Sign in to GitHub and go to <strong>Settings → Developer settings → Personal access tokens → Fine-grained tokens</strong>.
+                </li>
+                <li>
+                  Click <strong>Generate new token</strong>, give it a name (e.g. <em>Portfolio Admin</em>), and set an expiration.
+                </li>
+                <li>
+                  Under <strong>Repository access</strong>, pick <strong>Only select repositories</strong> and choose
+                  <code>Dr.-Mujtaba-Ashraf-Qureshi-portfolio</code>.
+                </li>
+                <li>
+                  Under <strong>Permissions → Repository permissions</strong>, set <strong>Contents</strong> to <strong>Read and write</strong>, generate the token, and paste it above.
+                </li>
+              </ol>
+            </details>
+          </div>
+        </main>
+      </section>
+
+      <!-- Authenticated Dashboard -->
+      <section id="dashboard-view" class="dash-shell" hidden>
+        <header class="dash-topbar">
+          <div class="dash-brand">
+            <span class="crest-badge crest-badge--sm" aria-hidden="true">MAQ</span>
+            <div>
+              <h1 class="dash-title">Portfolio Admin</h1>
+              <div class="dash-badges">
+                <span id="conn-badge" class="status-pill">Connected</span>
+                <span id="dirty-badge" class="status-pill status-pill--warn" hidden>Unsaved changes</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="dash-controls">
+            <div id="commit-wrap" class="commit-input-wrap">
+              <label class="sr-only" for="commit-message">Commit message</label>
+              <input
+                id="commit-message"
+                type="text"
+                class="field-input field-input--compact"
+                value="Update portfolio content"
+                maxlength="140"
+                placeholder="Commit message..."
+              />
+            </div>
+
+            <button id="publish-btn" type="button" class="btn btn--primary">
+              Publish to GitHub
+            </button>
+            <button id="discard-btn" type="button" class="btn btn--outline" disabled>
+              Discard
+            </button>
+            <a
+              href="index.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--ghost"
+            >
+              View Site
+            </a>
+            <button id="logout-btn" type="button" class="btn btn--danger-ghost">
+              Sign Out
+            </button>
+          </div>
+        </header>
+
+        <div id="status-banner" class="banner dash-banner" role="status" aria-live="polite" hidden></div>
+
+        <div class="dash-layout">
+          <aside class="dash-sidebar" aria-label="Portfolio sections">
+            <nav id="admin-nav" class="admin-nav"></nav>
+          </aside>
+
+          <main id="editor-panel" class="dash-editor" tabindex="-1"></main>
+        </div>
+      </section>
+
+      <!-- Accessible In-Page Confirmation Modal -->
+      <div
+        id="confirm-modal"
+        class="modal-backdrop"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+        aria-describedby="modal-body"
+        hidden
+      >
+        <div class="modal-card">
+          <h2 id="modal-title" class="modal-title">Confirm Action</h2>
+          <p id="modal-body" class="modal-body"></p>
+          <div class="modal-actions">
+            <button id="modal-cancel" type="button" class="btn btn--outline">Cancel</button>
+            <button id="modal-confirm" type="button" class="btn btn--danger">Confirm</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="assets/admin.js"></script>
+  </body>
+</html>

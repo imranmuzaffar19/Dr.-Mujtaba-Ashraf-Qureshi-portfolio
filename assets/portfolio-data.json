@@ -1,0 +1,542 @@
+{
+  "meta": {
+    "pageTitle": "Dr. Mujtaba Ashraf Qureshi | Academic Portfolio",
+    "brandName": "Dr. Mujtaba A. Qureshi",
+    "brandSub": "IUST Kashmir",
+    "footerCopy": "© 2026 Dr. Mujtaba Ashraf Qureshi. All rights reserved.",
+    "footerInstitution": "Islamic University of Science & Technology, Pulwama, J&K"
+  },
+  "hero": {
+    "badge": "Academic Portfolio · UGC-NET (96.48%ile)",
+    "titleLine1": "Biomedical Data Science",
+    "titleHighlight": "& Intelligent Systems",
+    "subtitle": "Assistant Professor, Computer Science (Level 10), IUST Kashmir. Ph.D. in Information Technology (Data Science). Research spanning Biomedical Data Mining, Machine Learning, Explainable AI, and predictive healthcare analytics.",
+    "stats": [
+      { "value": "15", "label": "Research Papers" },
+      { "value": "2", "label": "Authored Books" },
+      { "value": "96.48%", "label": "UGC-NET Percentile" },
+      { "value": "₹14.8L", "label": "Consultancy Grants" }
+    ],
+    "dossier": {
+      "crest": "MAQ",
+      "rolePill": "Level 10 Faculty",
+      "name": "Dr. Mujtaba Ashraf Qureshi",
+      "affiliation": "Assistant Professor · Dept. of Computer Science, IUST",
+      "facts": [
+        { "key": "Doctorate", "value": "Ph.D. IT (Data Science), 2021" },
+        { "key": "Masters", "value": "M.Sc. IT · Distinction" },
+        { "key": "Qualification", "value": "UGC-NET (Cat. 3rd · 96.48%ile)" },
+        { "key": "Disciplines", "value": "CS · IT · Data Science" }
+      ],
+      "thesisLabel": "Doctoral Thesis",
+      "thesisTitle": "Biomedical (Cardiac) Data Mining Approach: Extraction of Significant Patterns for Predicting Heart Diseases from Biomedical Warehouses.",
+      "floatingTitle": "Ph.D. · 2021",
+      "floatingSub": "Biomedical Data Mining & Predictive AI"
+    }
+  },
+  "about": {
+    "kicker": "About",
+    "heading": "Academic Profile",
+    "paragraphs": [
+      "I am an Assistant Professor in Computer Science and Information Technology with university-level teaching experience across public and private higher-education institutions, currently serving at the Islamic University of Science and Technology (IUST), Pulwama, Jammu & Kashmir. I hold a Ph.D. in Information Technology (Data Science) from Mewar University and an M.Sc. in Information Technology with distinction, and qualified UGC-NET (Ph.D.-only category, 96.48 percentile).",
+      "My research spans biomedical and cardiac data mining, machine learning, deep learning, explainable AI, and predictive analytics. I am experienced in teaching core computing courses, authoring textbooks, guiding student projects, developing curriculum content, and contributing to examination and IQAC activities."
+    ],
+    "location": "IUST, Pulwama, Jammu & Kashmir, India",
+    "languagesSummary": "Languages: English · Urdu · Hindi · Kashmiri",
+    "education": [
+      {
+        "title": "Ph.D. in Information Technology (Data Science)",
+        "meta": "Mewar University, Chittorgarh, Rajasthan · 2021",
+        "note": "Thesis: “Biomedical (Cardiac) Data Mining Approach: Extraction of Significant Patterns for Predicting Heart Diseases from Biomedical Warehouses.”"
+      },
+      {
+        "title": "M.Sc. in Information Technology",
+        "meta": "Punjab Technical University (now I.K. Gujral PTU) · Jun 2011 – Jun 2013",
+        "note": "Completed as a regular student with distinction."
+      },
+      {
+        "title": "One-Year Diploma in Computer & IT",
+        "meta": "All India Level Management Association · Jan – Dec 2009",
+        "note": ""
+      },
+      {
+        "title": "B.Sc. (Science)",
+        "meta": "University of Kashmir · Jan 2006 – Jan 2009",
+        "note": ""
+      },
+      {
+        "title": "10+2 (Mathematics & Science) & Matriculation",
+        "meta": "Jammu & Kashmir Board of School Education",
+        "note": ""
+      }
+    ],
+    "career": [
+      {
+        "title": "Assistant Professor, Computer Science (Level 10)",
+        "meta": "Islamic University of Science & Technology (IUST), Pulwama · Sep 2025 – Present",
+        "note": "Teaching C, C++, DBMS, Data Structures & Networking; lectures, practicals & assessments."
+      },
+      {
+        "title": "Assistant Professor, CSE (AI & Data Science)",
+        "meta": "Parul University, Vadodara, Gujarat · Oct 2024 – 2025",
+        "note": ""
+      },
+      {
+        "title": "Trainer / Lecturer, Computer Science & IT",
+        "meta": "National Institute of Education & Technology, Magam, Budgam · 2024 – Present",
+        "note": ""
+      },
+      {
+        "title": "Computer Science / IT Teaching Position (Level 10 eq.)",
+        "meta": "University of Kashmir, Dept. of Computer Science · 2023",
+        "note": ""
+      },
+      {
+        "title": "Computer Science / IT Teaching Position (Level 10 eq.)",
+        "meta": "Cluster University Srinagar, J&K · Mar 2021 – Dec 2022",
+        "note": ""
+      }
+    ],
+    "administration": [
+      {
+        "title": "Member, Internal Quality Assurance Cell (IQAC)",
+        "desc": "Institutional quality review & standards"
+      },
+      {
+        "title": "Curriculum & Syllabus Design",
+        "desc": "Course-content development & academic planning"
+      },
+      {
+        "title": "Examination Supervision & Evaluation",
+        "desc": "Question-paper setting, theory & practical exams"
+      },
+      {
+        "title": "Student Mentoring & Career Guidance",
+        "desc": "Academic coordination & IT career pathways"
+      },
+      {
+        "title": "Computer Laboratory Administration",
+        "desc": "Software installation, configuration & maintenance"
+      },
+      {
+        "title": "Departmental Coordination",
+        "desc": "Reporting to the Head of Department"
+      }
+    ],
+    "skills": [
+      "DBMS & RDBMS",
+      "Operating Systems",
+      "Data Structures",
+      "Theory of Computation",
+      "C & C++ Programming",
+      "Object-Oriented Programming",
+      "Python",
+      "Computer Networks",
+      "Compiler Design",
+      "Web Technologies",
+      "SQL",
+      "Data Analysis & Predictive Modelling",
+      "Google Colab"
+    ]
+  },
+  "publicationsSection": {
+    "kicker": "Scholarly work",
+    "heading": "Publications & Books",
+    "lead": "Peer-reviewed journal articles, international conference contributions, and authored textbooks across biomedical data mining, healthcare AI, and computing"
+  },
+  "publications": [
+    {
+      "id": "pub-1",
+      "title": "A Hybrid Regularized GRU-LSTM Model for Enhanced Stock Price Prediction: Efficiency and Predictive Integrating Memory",
+      "role": "Author position: 4",
+      "authorRank": 4,
+      "venue": "PICET 2025, Springer (IEEE Xplore)",
+      "year": 2025,
+      "yearLabel": "2025",
+      "statusBadge": "Published",
+      "type": "Conference",
+      "summary": "Conference paper presented at PICET 2025 (Springer) exploring a hybrid regularized GRU-LSTM deep learning architecture integrating predictive memory for stock price prediction. Indexed on IEEE Xplore (Document 11074491).",
+      "tags": ["GRU-LSTM", "Deep Learning", "Predictive Modelling", "Springer"],
+      "link": "https://ieeexplore.ieee.org/document/11074491"
+    },
+    {
+      "id": "pub-2",
+      "title": "Machine Learning Based Prediction of Migraine Episodes Using Decision Tree and Random Forest Models",
+      "role": "Author position: 1 (First Author)",
+      "authorRank": 1,
+      "venue": "Delving – Journal of Technology & Engineering",
+      "year": 2025,
+      "yearLabel": "2025",
+      "statusBadge": "Accepted (2025)",
+      "type": "Journal",
+      "summary": "Investigates supervised classification approaches using Decision Tree and Random Forest models for predicting migraine episodes. Accepted for publication in Delving – Journal of Technology & Engineering (2025).",
+      "tags": ["Decision Tree", "Random Forest", "Healthcare AI", "Migraine Prediction"],
+      "link": ""
+    },
+    {
+      "id": "pub-16",
+      "title": "PipeTwin: Autonomous Machine Learning Pipeline Optimization via Explainable Meta-Learning and Digital Twins",
+      "role": "Research Manuscript",
+      "authorRank": 2,
+      "venue": "Scientific Reports · Nature Publishing Group (ISSN 2045-2322)",
+      "year": 2025,
+      "yearLabel": "Review",
+      "statusBadge": "Under Process",
+      "type": "Journal",
+      "summary": "Manuscript under process with Scientific Reports (Nature Publishing Group, Macmillan Building, London, ISSN 2045-2322) addressing autonomous ML pipeline optimization through explainable meta-learning and digital twins.",
+      "tags": ["Explainable AI", "Meta-Learning", "Digital Twins", "AutoML"],
+      "link": ""
+    },
+    {
+      "id": "pub-5",
+      "title": "CryptoNet: Bitcoin’s Price Trends Through Deep Learning",
+      "role": "Author position: 3",
+      "authorRank": 3,
+      "venue": "Springer",
+      "year": 2025,
+      "yearLabel": "2025",
+      "statusBadge": "Accepted (2025)",
+      "type": "Journal",
+      "summary": "Applies deep learning models to analyze and forecast Bitcoin price trends. Accepted by Springer (2025).",
+      "tags": ["Deep Learning", "Time Series", "Predictive Analytics", "Springer"],
+      "link": ""
+    },
+    {
+      "id": "pub-3",
+      "title": "Artificial Intelligence and Computational Technologies for Ligament Disorder Diagnosis, Injury Prediction, and Rehabilitation: A Computer Science Perspective",
+      "role": "First Author / Principal Author / Corresponding Author",
+      "authorRank": 1,
+      "venue": "Journal of Population Therapeutics & Clinical Pharmacology (Codon Publications)",
+      "year": null,
+      "yearLabel": "Scopus",
+      "statusBadge": "Scopus · ISSN 2561-8741",
+      "type": "Journal",
+      "summary": "Examines artificial intelligence and computational technologies from a computer science perspective for diagnosing ligament disorders, predicting injuries, and supporting rehabilitation. Published in Codon Publications (ISSN 2561-8741, Scopus indexed).",
+      "tags": ["Healthcare AI", "Clinical Prediction", "Rehabilitation", "Scopus"],
+      "link": "https://www.jptcp.com/index.php/jptcp/issue/archive/2"
+    },
+    {
+      "id": "pub-4",
+      "title": "COVID-19 Vaccination through August 2023: A Data-Driven System Analysis of Coverage, Effectiveness, Safety and Health Equity",
+      "role": "Author position: 1 (First Author)",
+      "authorRank": 1,
+      "venue": "Educational Administration: Theory and Practice (SAGE)",
+      "year": 2023,
+      "yearLabel": "Scopus",
+      "statusBadge": "SAGE · Scopus Indexed",
+      "type": "Journal",
+      "summary": "Data-driven system analysis examining COVID-19 vaccination coverage, effectiveness, safety, and health equity through August 2023. Published in Educational Administration: Theory and Practice (SAGE; ISSN 1300-4832; E-ISSN 2148-2403; Scopus indexed).",
+      "tags": ["Data Analysis", "Public Health", "Health Equity", "Scopus"],
+      "link": ""
+    },
+    {
+      "id": "pub-10",
+      "title": "EcoRoute-AI: A trace driven framework for intelligent GPU scheduling in sustainable AI computing",
+      "role": "Journal Article",
+      "authorRank": 2,
+      "venue": "Sigma Journal of Engineering and Natural Sciences (Yıldız Technical Univ, Istanbul)",
+      "year": null,
+      "yearLabel": "Scopus",
+      "statusBadge": "Scopus · ISSN 1304-7205",
+      "type": "Journal",
+      "summary": "Presents a trace-driven framework for intelligent GPU scheduling to support energy-efficient, sustainable AI computing. Published in Sigma Journal of Engineering and Natural Sciences (ISSN 1304-7205, Scopus indexed).",
+      "tags": ["Sustainable AI", "GPU Scheduling", "Systems", "Scopus"],
+      "link": ""
+    },
+    {
+      "id": "pub-11",
+      "title": "Operational Business Prediction System Using Machine Learning Algorithm",
+      "role": "Author position: 1 (First Author)",
+      "authorRank": 1,
+      "venue": "4th International E-Conference on Incipient Research in IT, Commerce, Management and Linguistics (with Dambi Dollo University, Ethiopia)",
+      "year": 2021,
+      "yearLabel": "2021",
+      "statusBadge": "Conference",
+      "type": "Conference",
+      "summary": "Conference paper and presentation applying machine learning algorithms to operational business prediction systems, presented at the 4th International E-Conference (2021) in collaboration with Dambi Dollo University, Ethiopia.",
+      "tags": ["Machine Learning", "Business Prediction", "Predictive Analytics"],
+      "link": ""
+    },
+    {
+      "id": "book-1",
+      "title": "An Introduction to Data Mining",
+      "role": "Authored Book · ISBN-13: 9781956102826",
+      "authorRank": 1,
+      "venue": "Academic Textbook · ISBN-13: 9781956102826",
+      "year": null,
+      "yearLabel": "Book",
+      "statusBadge": "ISBN 9781956102826",
+      "type": "Book",
+      "summary": "Authored textbook introducing core data mining principles, pattern discovery, classification, clustering, and analytical workflows for computing students and researchers (ISBN-13: 9781956102826).",
+      "tags": ["Data Mining", "Textbook", "Pattern Discovery", "ISBN-13"],
+      "link": ""
+    },
+    {
+      "id": "book-2",
+      "title": "C++: A Beginners Guide",
+      "role": "Authored Book · ISBN-13: 9781956102802",
+      "authorRank": 1,
+      "venue": "Academic Textbook · ISBN-13: 9781956102802",
+      "year": null,
+      "yearLabel": "Book",
+      "statusBadge": "ISBN 9781956102802",
+      "type": "Book",
+      "summary": "Authored beginner-oriented programming textbook covering C++ syntax, object-oriented programming concepts, and problem-solving fundamentals (ISBN-13: 9781956102802).",
+      "tags": ["C++ Programming", "OOP", "Textbook", "ISBN-13"],
+      "link": ""
+    },
+    {
+      "id": "pub-6",
+      "title": "Heart Diseases Prediction Using Unsupervised K-Means Clustering Data Mining Techniques – An Experimental Approach",
+      "role": "Author position: 1 (First Author)",
+      "authorRank": 1,
+      "venue": "RR International Journal of Multidisciplinary",
+      "year": null,
+      "yearLabel": "Journal",
+      "statusBadge": "Author Pos. 1",
+      "type": "Journal",
+      "summary": "Experimental study evaluating unsupervised K-Means clustering data mining techniques for predicting heart diseases from clinical datasets.",
+      "tags": ["Cardiac Data Mining", "K-Means Clustering", "Heart Disease", "Unsupervised ML"],
+      "link": ""
+    },
+    {
+      "id": "pub-7",
+      "title": "Efficient Diagnostic Cardiac System Using Machine Learning Approach",
+      "role": "Author position: 1 (First Author)",
+      "authorRank": 1,
+      "venue": "International Transaction Journal of Engineering, Management & Applied Sciences & Technologies",
+      "year": null,
+      "yearLabel": "Journal",
+      "statusBadge": "Author Pos. 1",
+      "type": "Journal",
+      "summary": "Proposes an efficient diagnostic cardiac prediction workflow built with machine learning techniques for biomedical decision support.",
+      "tags": ["Cardiac Diagnostics", "Machine Learning", "Biomedical Data Mining"],
+      "link": ""
+    },
+    {
+      "id": "pub-9",
+      "title": "Comparative Study of Existing Techniques for Heart Diseases Prediction Using Data Mining Approach",
+      "role": "Author position: 1 (First Author)",
+      "authorRank": 1,
+      "venue": "Asian Journal of Computer Science and Information Technology",
+      "year": null,
+      "yearLabel": "Journal",
+      "statusBadge": "Author Pos. 1",
+      "type": "Journal",
+      "summary": "Comparative investigation of existing data mining methodologies applied to heart disease prediction tasks.",
+      "tags": ["Heart Disease", "Data Mining", "Comparative Study"],
+      "link": ""
+    },
+    {
+      "id": "pub-12",
+      "title": "Classification Data Mining Techniques: A Comparative Study with Respect to Heart Disease Prediction",
+      "role": "Author position: 1 (First Author)",
+      "authorRank": 1,
+      "venue": "Advanced Research in Computer Science and Information Technology (International Conference)",
+      "year": null,
+      "yearLabel": "Conf.",
+      "statusBadge": "Author Pos. 1",
+      "type": "Conference",
+      "summary": "Comparative conference paper evaluating classification data mining algorithms specifically for heart disease prediction.",
+      "tags": ["Classification", "Data Mining", "Heart Disease", "Conference"],
+      "link": ""
+    },
+    {
+      "id": "pub-13",
+      "title": "Comparative Analysis of Support Vector Machine Using Kernel Methods – An Experimental Approach",
+      "role": "Author position: 1 (First Author)",
+      "authorRank": 1,
+      "venue": "Advanced Research in Computer Science and Information Technology (International Conference)",
+      "year": null,
+      "yearLabel": "Conf.",
+      "statusBadge": "Author Pos. 1",
+      "type": "Conference",
+      "summary": "Experimental evaluation comparing Support Vector Machine (SVM) performance across multiple kernel functions.",
+      "tags": ["SVM", "Kernel Methods", "Machine Learning", "Conference"],
+      "link": ""
+    },
+    {
+      "id": "pub-14",
+      "title": "Big Data Challenges and Prospective Solution",
+      "role": "Author position: 1 (First Author)",
+      "authorRank": 1,
+      "venue": "IJRECE",
+      "year": null,
+      "yearLabel": "Journal",
+      "statusBadge": "Author Pos. 1",
+      "type": "Journal",
+      "summary": "Examines technical challenges in big data processing and outlines prospective analytical and architectural solutions.",
+      "tags": ["Big Data", "Data Engineering", "Analytics"],
+      "link": ""
+    },
+    {
+      "id": "pub-15",
+      "title": "Prediction of Heart Diseases Using Decision Tree and Neural Network Data Mining Techniques – A Review",
+      "role": "Author position: 1 (First Author)",
+      "authorRank": 1,
+      "venue": "International Journal of Advance Engineering & Research Development",
+      "year": null,
+      "yearLabel": "Journal",
+      "statusBadge": "Author Pos. 1",
+      "type": "Journal",
+      "summary": "Review of decision tree and neural network data mining methodologies applied to heart disease prediction.",
+      "tags": ["Decision Tree", "Neural Networks", "Cardiac Data Mining", "Review"],
+      "link": ""
+    }
+  ],
+  "researchSection": {
+    "kicker": "Expertise",
+    "heading": "Research Focus",
+    "lead": "Applying biomedical data mining, machine learning, and explainable AI to healthcare diagnostics, sustainable systems, and predictive analytics",
+    "items": [
+      {
+        "icon": "heart-pulse",
+        "title": "Biomedical & Cardiac Data Mining",
+        "desc": "Extraction of significant diagnostic patterns from biomedical warehouses for heart disease prediction using clustering, decision trees, and neural models.",
+        "keywords": "Cardiac Data Mining · Heart Disease Prediction · K-Means · Decision Trees"
+      },
+      {
+        "icon": "scan",
+        "title": "Healthcare AI & Clinical Prediction",
+        "desc": "Machine learning and computational frameworks for migraine episode forecasting, ligament disorder diagnosis, rehabilitation, and public health analytics.",
+        "keywords": "Migraine Prediction · Ligament Diagnosis · COVID-19 Equity · Random Forest"
+      },
+      {
+        "icon": "brain",
+        "title": "Deep Learning & Predictive Analytics",
+        "desc": "Hybrid regularized GRU-LSTM networks and deep sequential models for stock market forecasting, cryptocurrency trends, and operational business prediction.",
+        "keywords": "GRU-LSTM · Deep Learning · CryptoNet · Operational Forecasting"
+      },
+      {
+        "icon": "network",
+        "title": "Explainable AI & Meta-Learning",
+        "desc": "Autonomous machine learning pipeline optimization combining explainable meta-learning and digital twins for transparent, adaptive AI workflows.",
+        "keywords": "Explainable AI · Meta-Learning · Digital Twins · PipeTwin"
+      },
+      {
+        "icon": "shield",
+        "title": "Sustainable AI & Big Data Systems",
+        "desc": "Trace-driven intelligent GPU scheduling frameworks for sustainable AI computing and scalable solutions for large-scale data engineering challenges.",
+        "keywords": "EcoRoute-AI · GPU Scheduling · Sustainable Computing · Big Data"
+      },
+      {
+        "icon": "calculator",
+        "title": "Kernel Methods & Computing Pedagogy",
+        "desc": "Comparative analysis of Support Vector Machine kernels, database systems, and foundational programming instruction across Python, C, and C++.",
+        "keywords": "SVM · Kernel Methods · DBMS · Data Structures & C++"
+      }
+    ]
+  },
+  "projectsSection": {
+    "kicker": "Funding & grants",
+    "heading": "Funded Projects",
+    "totalNum": "₹14.80 L",
+    "totalSub": "in consultancy project funding across two completed Skill India & NSDC skill-development initiatives",
+    "footnote": "Records: Source Academic CV · Consultancy Projects (NSDC & Skill India)",
+    "items": [
+      {
+        "title": "Counter Sales Executive – Skill Development Training Project",
+        "desc": "Consultancy skill-development training project executed in association with Skill India and the National Skill Development Corporation (NSDC).",
+        "agency": "Ascensive Educare – VTP (Skill India & NSDC)",
+        "role": "Co-PI · Consultancy · Completed",
+        "amount": "₹7.40",
+        "unit": "Lacs",
+        "variant": "primary",
+        "barPercent": 50
+      },
+      {
+        "title": "Food and Beverage Associate – Skill Development Training Project",
+        "desc": "Consultancy training project delivered in partnership with Ascensive Educare, a training partner of NSDC and Skill India.",
+        "agency": "Ascensive Educare (NSDC & Skill India)",
+        "role": "Co-PI · Consultancy · Completed",
+        "amount": "₹7.40",
+        "unit": "Lacs",
+        "variant": "secondary",
+        "barPercent": 50
+      }
+    ]
+  },
+  "supervisionSection": {
+    "guidedHeading": "Student Projects Guided",
+    "guidedLead": "Selected student research, AI, and applied computing projects mentored",
+    "guided": [
+      {
+        "title": "Healthcare & Safety Prediction",
+        "pill": "AI / ML",
+        "pillVariant": "default",
+        "desc": "Guided projects on prediction of type of migraine and a food adulteration checking management system."
+      },
+      {
+        "title": "Computer Vision & Agriculture",
+        "pill": "Vision",
+        "pillVariant": "default",
+        "desc": "Mentored implementations for cotton plant disease detection and real-time object detection pipelines."
+      },
+      {
+        "title": "Academic & Financial Analytics",
+        "pill": "Data Science",
+        "pillVariant": "blue",
+        "desc": "Supervised an AI-powered academic advisor / student happiness index tracker and loan prediction possibility models for customers."
+      },
+      {
+        "title": "Campus Sustainability & Python Labs",
+        "pill": "Applied CS",
+        "pillVariant": "blue",
+        "desc": "Guided student work on energy harnessing methods within campus along with Python programming and data-analysis projects."
+      }
+    ],
+    "milestonesHeading": "Academic Milestones",
+    "milestonesLead": "Appointments, presentations & certifications",
+    "milestones": [
+      {
+        "year": "2025",
+        "title": "Assistant Professor at IUST Kashmir",
+        "desc": "Joined the Islamic University of Science & Technology, Pulwama (Level 10) teaching C, C++, DBMS, Data Structures, and Networking."
+      },
+      {
+        "year": "2025",
+        "title": "Springer PICET & Delving Acceptances",
+        "desc": "Published hybrid GRU-LSTM stock prediction work in PICET 2025 (Springer) and had migraine prediction research accepted in Delving."
+      },
+      {
+        "year": "2021",
+        "title": "Ph.D. in IT (Data Science) Awarded",
+        "desc": "Completed doctoral research on cardiac data mining at Mewar University and presented at the 4th International E-Conference (Dambi Dollo University collaboration)."
+      },
+      {
+        "year": "2016",
+        "title": "SEEDS Conference, University of Kashmir",
+        "desc": "Presented neural network research for heart disease prediction using data mining at SEEDS 2016."
+      }
+    ],
+    "conferencesHeading": "Conference Presentations",
+    "conferences": [
+      "Neural Network for Heart Disease Prediction Using Data Mining Approach — University of Kashmir, SEEDS 2016",
+      "Operational Business Prediction System Using Machine Learning Algorithm — 4th International E-Conference (2021), with Dambi Dollo University, Ethiopia",
+      "Classification Data Mining Techniques: A Comparative Study with Respect to Heart Disease Prediction — International Conference",
+      "Comparative Analysis of Support Vector Machine Using Kernel Methods – An Experimental Approach — International Conference"
+    ],
+    "certificationsHeading": "Certifications & Professional Development",
+    "certifications": [
+      "Data Science using Python – IBM",
+      "Machine Learning – IIT Guwahati & IIT Kanpur",
+      "Machine Learning (Basics) – IIT Guwahati / Decoder Technologies",
+      "Data Science Prediction Models – Analytics Vidhya",
+      "Python Fundamentals – Great Learning",
+      "Web Designing (Online)"
+    ]
+  },
+  "contact": {
+    "name": "Dr. Mujtaba Ashraf Qureshi",
+    "role": "Assistant Professor · Computer Science (Level 10)",
+    "summary": "Advancing biomedical data mining, machine learning, and explainable AI through university teaching, peer-reviewed publications, textbooks, and student mentoring.",
+    "addressLines": [
+      "Department of Computer Science",
+      "Islamic University of Science & Technology (IUST)",
+      "Pulwama, Jammu & Kashmir, India"
+    ],
+    "email": "mujtaba170@gmail.com",
+    "phone": "+91 9906723604",
+    "languages": ["English", "Urdu", "Hindi", "Kashmiri"]
+  }
+}
