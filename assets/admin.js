@@ -46,6 +46,7 @@
     connBadge: document.getElementById('conn-badge'),
     dirtyBadge: document.getElementById('dirty-badge'),
     publishBtn: document.getElementById('publish-btn'),
+    publishBtnLabel: document.getElementById('publish-btn-label'),
     discardBtn: document.getElementById('discard-btn'),
     logoutBtn: document.getElementById('logout-btn'),
     verifyBanner: document.getElementById('verify-banner'),
@@ -61,12 +62,87 @@
     modalConfirm: document.getElementById('modal-confirm')
   };
 
-  /* ---------- Safe DOM & Session Utilities ---------- */
+  /* ---------- Safe DOM, SVG & Session Utilities ---------- */
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var NAV_ICONS = {
+    hero: [
+      { attrs: { d: 'm3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z' } },
+      { tag: 'polyline', attrs: { points: '9 22 9 12 15 12 15 22' } }
+    ],
+    about: [
+      { attrs: { d: 'M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2' } },
+      { tag: 'circle', attrs: { cx: '12', cy: '7', r: '4' } }
+    ],
+    publications: [
+      { attrs: { d: 'M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z' } },
+      { attrs: { d: 'M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z' } }
+    ],
+    research: [
+      { tag: 'circle', attrs: { cx: '12', cy: '12', r: '10' } },
+      { tag: 'polygon', attrs: { points: '16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76' } }
+    ],
+    projects: [
+      { tag: 'rect', attrs: { width: '20', height: '14', x: '2', y: '7', rx: '2', ry: '2' } },
+      { attrs: { d: 'M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16' } }
+    ],
+    supervision: [
+      { tag: 'circle', attrs: { cx: '12', cy: '8', r: '6' } },
+      { attrs: { d: 'M15.477 12.89 17 22l-5-3-5 3 1.523-9.11' } }
+    ],
+    custom: [
+      { tag: 'rect', attrs: { width: '18', height: '18', x: '3', y: '3', rx: '2' } },
+      { attrs: { d: 'M8 12h8' } },
+      { attrs: { d: 'M12 8v8' } }
+    ],
+    contact: [
+      { tag: 'rect', attrs: { width: '20', height: '16', x: '2', y: '4', rx: '2' } },
+      { attrs: { d: 'm22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7' } }
+    ],
+    backup: [
+      { attrs: { d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' } },
+      { tag: 'polyline', attrs: { points: '7 10 12 15 17 10' } },
+      { tag: 'line', attrs: { x1: '12', x2: '12', y1: '15', y2: '3' } }
+    ]
+  };
+  var UI_ICONS = {
+    up: [{ tag: 'polyline', attrs: { points: '18 15 12 9 6 15' } }],
+    down: [{ tag: 'polyline', attrs: { points: '6 9 12 15 18 9' } }],
+    trash: [
+      { attrs: { d: 'M3 6h18' } },
+      { attrs: { d: 'M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6' } },
+      { attrs: { d: 'M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2' } }
+    ],
+    chevron: [{ tag: 'polyline', attrs: { points: '6 9 12 15 18 9' } }]
+  };
+
   function el(tag, className, text) {
     var node = document.createElement(tag);
     if (className) node.className = className;
     if (text !== undefined && text !== null) node.textContent = String(text);
     return node;
+  }
+
+  function createSvg(size, specs, extraClass) {
+    var svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('xmlns', SVG_NS);
+    svg.setAttribute('width', String(size));
+    svg.setAttribute('height', String(size));
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('fill', 'none');
+    svg.setAttribute('stroke', 'currentColor');
+    svg.setAttribute('stroke-width', '2');
+    svg.setAttribute('stroke-linecap', 'round');
+    svg.setAttribute('stroke-linejoin', 'round');
+    svg.setAttribute('aria-hidden', 'true');
+    if (extraClass) svg.setAttribute('class', extraClass);
+    (specs || []).forEach(function (spec) {
+      var child = document.createElementNS(SVG_NS, spec.tag || 'path');
+      Object.keys(spec.attrs).forEach(function (k) {
+        child.setAttribute(k, spec.attrs[k]);
+      });
+      svg.appendChild(child);
+    });
+    return svg;
   }
 
   function isAuthorizedAdminEmail(email) {
@@ -502,7 +578,7 @@
     dom.dashboardView.hidden = false;
 
     dom.connBadge.textContent = state.userEmail;
-    dom.publishBtn.textContent = 'Save & Publish Live';
+    if (dom.publishBtnLabel) dom.publishBtnLabel.textContent = 'Save & Publish Live';
 
     syncVerifyBanner();
     updateDirtyState();
@@ -579,37 +655,57 @@
     arr.splice(toIdx, 0, item);
   }
 
-  function createActionButtons(index, total, onMove, onDelete) {
+  var expandedItems = new WeakSet();
+  var initializedLists = new WeakSet();
+
+  function createActionButtons(index, total, onMove, onDelete, extraBtn) {
     var actions = el('div', 'item-card-actions');
-    var upBtn = el('button', 'btn btn--outline btn--sm', '↑');
+    var upBtn = el('button', 'btn btn--outline btn--icon');
     upBtn.type = 'button';
     upBtn.title = 'Move up';
     upBtn.setAttribute('aria-label', 'Move item up');
     upBtn.disabled = index === 0;
+    upBtn.appendChild(createSvg(15, UI_ICONS.up));
     upBtn.addEventListener('click', function () { onMove(-1); });
 
-    var downBtn = el('button', 'btn btn--outline btn--sm', '↓');
+    var downBtn = el('button', 'btn btn--outline btn--icon');
     downBtn.type = 'button';
     downBtn.title = 'Move down';
     downBtn.setAttribute('aria-label', 'Move item down');
     downBtn.disabled = index === total - 1;
+    downBtn.appendChild(createSvg(15, UI_ICONS.down));
     downBtn.addEventListener('click', function () { onMove(1); });
 
-    var delBtn = el('button', 'btn btn--danger-ghost btn--sm', 'Remove');
+    var delBtn = el('button', 'btn btn--danger-ghost btn--icon');
     delBtn.type = 'button';
+    delBtn.title = 'Remove';
+    delBtn.setAttribute('aria-label', 'Remove item');
+    delBtn.appendChild(createSvg(15, UI_ICONS.trash));
     delBtn.addEventListener('click', onDelete);
 
     actions.appendChild(upBtn);
     actions.appendChild(downBtn);
     actions.appendChild(delBtn);
+    if (extraBtn) actions.appendChild(extraBtn);
     return actions;
   }
 
   function createObjectArraySection(cfg) {
+    if (!initializedLists.has(cfg.items)) {
+      initializedLists.add(cfg.items);
+      if (cfg.items.length <= 2) {
+        cfg.items.forEach(function (it) {
+          if (it && typeof it === 'object') expandedItems.add(it);
+        });
+      }
+    }
+
     var addBtn = el('button', 'btn btn--primary btn--sm', '+ ' + cfg.addLabel);
     addBtn.type = 'button';
     addBtn.addEventListener('click', function () {
-      cfg.items.unshift(cfg.createDefault());
+      var created = cfg.createDefault();
+      if (created && typeof created === 'object') expandedItems.add(created);
+      cfg.items.unshift(created);
       markDirty();
       renderEditor();
     });
@@ -623,10 +719,40 @@
 
     cfg.items.forEach(function (item, idx) {
       if (cfg.filterFn && !cfg.filterFn(item)) return;
-      var itemCard = el('div', 'item-card');
+      var isOpen = expandedItems.has(item);
+      var itemCard = el('div', 'item-card' + (isOpen ? ' is-open' : ''));
       var head = el('div', 'item-card-head');
+
+      var titleBtn = el('button', 'item-card-toggle');
+      titleBtn.type = 'button';
+      titleBtn.setAttribute('aria-expanded', String(isOpen));
       var titleEl = el('span', 'item-card-title', cfg.getTitle(item, idx));
-      head.appendChild(titleEl);
+      titleBtn.appendChild(titleEl);
+      head.appendChild(titleBtn);
+
+      var chevronBtn = el('button', 'btn btn--outline btn--icon item-chevron-btn');
+      chevronBtn.type = 'button';
+      chevronBtn.title = isOpen ? 'Collapse' : 'Expand';
+      chevronBtn.setAttribute('aria-label', isOpen ? 'Collapse item' : 'Expand item');
+      chevronBtn.setAttribute('aria-expanded', String(isOpen));
+      chevronBtn.appendChild(createSvg(15, UI_ICONS.chevron, 'chevron-icon'));
+
+      var body = el('div', 'item-card-body');
+      body.hidden = !isOpen;
+
+      function toggleOpen() {
+        var nowOpen = !expandedItems.has(item);
+        if (nowOpen) expandedItems.add(item);
+        else expandedItems.delete(item);
+        itemCard.classList.toggle('is-open', nowOpen);
+        body.hidden = !nowOpen;
+        titleBtn.setAttribute('aria-expanded', String(nowOpen));
+        chevronBtn.setAttribute('aria-expanded', String(nowOpen));
+        chevronBtn.title = nowOpen ? 'Collapse' : 'Expand';
+      }
+
+      titleBtn.addEventListener('click', toggleOpen);
+      chevronBtn.addEventListener('click', toggleOpen);
 
       head.appendChild(
         createActionButtons(
@@ -648,11 +774,11 @@
                 renderEditor();
               }
             );
-          }
+          },
+          chevronBtn
         )
       );
 
-      var body = el('div', 'item-card-body');
       var grid = el('div', 'form-grid');
       cfg.renderFields(grid, item, function (nextTitle) {
         titleEl.textContent = nextTitle;
@@ -722,15 +848,15 @@
   function getTabs() {
     var d = state.data;
     return [
-      { id: 'hero', label: 'Hero & Dossier', count: d.hero.stats.length },
-      { id: 'about', label: 'About & CV', count: d.about.education.length + d.about.career.length },
-      { id: 'publications', label: 'Publications & Books', count: d.publications.length },
-      { id: 'research', label: 'Research Focus', count: d.researchSection.items.length },
-      { id: 'projects', label: 'Funded Projects', count: d.projectsSection.items.length },
-      { id: 'supervision', label: 'Supervision & Milestones', count: d.supervisionSection.guided.length + d.supervisionSection.milestones.length },
-      { id: 'custom', label: 'Custom Sections', count: d.customSections.length },
-      { id: 'contact', label: 'Contact & Footer', count: d.contact.links.length },
-      { id: 'backup', label: 'Backup & Import', count: null }
+      { id: 'hero', label: 'Hero & Dossier', shortLabel: 'Hero', icon: 'hero', count: d.hero.stats.length },
+      { id: 'about', label: 'About & CV', shortLabel: 'About & CV', icon: 'about', count: d.about.education.length + d.about.career.length },
+      { id: 'publications', label: 'Publications & Books', shortLabel: 'Publications', icon: 'publications', count: d.publications.length },
+      { id: 'research', label: 'Research Focus', shortLabel: 'Research', icon: 'research', count: d.researchSection.items.length },
+      { id: 'projects', label: 'Funded Projects', shortLabel: 'Projects', icon: 'projects', count: d.projectsSection.items.length },
+      { id: 'supervision', label: 'Supervision & Milestones', shortLabel: 'Supervision', icon: 'supervision', count: d.supervisionSection.guided.length + d.supervisionSection.milestones.length },
+      { id: 'custom', label: 'Custom Sections', shortLabel: 'Custom', icon: 'custom', count: d.customSections.length },
+      { id: 'contact', label: 'Contact & Footer', shortLabel: 'Contact', icon: 'contact', count: d.contact.links.length },
+      { id: 'backup', label: 'Backup & Import', shortLabel: 'Backup', icon: 'backup', count: null }
     ];
   }
 
@@ -739,7 +865,13 @@
     var nodes = getTabs().map(function (tab) {
       var btn = el('button', 'nav-tab' + (state.activeTab === tab.id ? ' is-active' : ''));
       btn.type = 'button';
-      btn.appendChild(el('span', '', tab.label));
+
+      var main = el('span', 'nav-tab-main');
+      main.appendChild(createSvg(18, NAV_ICONS[tab.icon], 'nav-icon'));
+      main.appendChild(el('span', 'nav-label nav-label--full', tab.label));
+      main.appendChild(el('span', 'nav-label nav-label--short', tab.shortLabel));
+      btn.appendChild(main);
+
       if (tab.count !== null) {
         btn.appendChild(el('span', 'nav-count', String(tab.count)));
       }
@@ -1725,7 +1857,7 @@
     state.busy = true;
     dom.publishBtn.disabled = true;
     dom.discardBtn.disabled = true;
-    dom.publishBtn.textContent = 'Publishing...';
+    if (dom.publishBtnLabel) dom.publishBtnLabel.textContent = 'Publishing...';
 
     ensureFreshIdToken()
       .then(function (token) {
@@ -1742,7 +1874,7 @@
       .finally(function () {
         state.busy = false;
         dom.publishBtn.disabled = false;
-        dom.publishBtn.textContent = 'Save & Publish Live';
+        if (dom.publishBtnLabel) dom.publishBtnLabel.textContent = 'Save & Publish Live';
         updateDirtyState();
       });
   });
